@@ -490,7 +490,7 @@ function HR1Manpower() {
                                         </Button>
 
                                         {/* ✅ NEW CHAT BUTTON */}
-                                        <Button
+                                        {/* <Button
                                             size="sm"
                                             className="bg-green-600 hover:bg-green-700 text-white"
                                             onClick={() => {
@@ -503,7 +503,7 @@ function HR1Manpower() {
                                             }}
                                         >
                                             💬 Chat
-                                        </Button>
+                                        </Button> */}
 
                                     </div>
                                 </td>

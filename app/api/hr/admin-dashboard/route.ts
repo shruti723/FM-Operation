@@ -11,7 +11,7 @@ export async function GET(req: Request) {
         const endDate = searchParams.get("endDate")
         const siteType = searchParams.get("siteType") || "all"
 
-        const sites = await prisma.site.findMany({
+        const sites = await prisma.fmSite.findMany({
             include: {
                 manpowerTemplate: true,
                 manpowerSubmissions: {

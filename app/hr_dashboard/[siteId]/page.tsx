@@ -152,8 +152,6 @@ export default function SiteDetailsPage() {
                         </select>
                     )}
 
-
-
                     {/* Clear */}
                     <button
                         onClick={() => {
@@ -302,7 +300,6 @@ export default function SiteDetailsPage() {
                                     <p className="text-sm text-gray-500">
                                         {item.actor} • {formatDateTime(item.at)}
                                     </p>
-
                                     {item.note && (
                                         <p className="text-sm text-gray-700 mt-1">
                                             {item.note}
@@ -314,11 +311,7 @@ export default function SiteDetailsPage() {
                         ))}
                     </div>
                 )}
-
             </div>
-
-
-
         </div>
     )
 }
