@@ -35,6 +35,7 @@ export default function LoginPage() {
         body: JSON.stringify({
           email,
           password,
+          portal: "fm",
         }),
       })
 

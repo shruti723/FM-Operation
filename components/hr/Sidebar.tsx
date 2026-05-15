@@ -18,7 +18,7 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     }, [])
 
     const menu = [
-        { name: "Dashboard", icon: LayoutDashboard, path: "/hr", roles: ["level1", "level2"] },
+        { name: "Dashboard", icon: LayoutDashboard, path: "/hr", roles: ["level1", "level2", "level3"] },
         {
             name: "FM Business Developement",   // ✅ NEW
             icon: FileText,         // reuse icon
@@ -26,21 +26,14 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             roles: ["level1"],      // ONLY HR1
         },
 
-        // ✅ Finance → ONLY HR1
+
         {
-            name: "Finance Form",
-            icon: DollarSign,
-            path: "/hr/finance",
-            roles: ["account2"],
+            name: "Raise Issue",   // ✅ NEW
+            icon: FileText,         // reuse icon
+            path: "/hr/raisedIssue", // create this page
+            roles: ["level1", "level2", "level3"],      // ONLY HR1
         },
 
-        // ✅ Petty Cash → ONLY account2
-        {
-            name: "Petty Cash",
-            icon: Wallet,
-            path: "/hr/petty",
-            roles: ["account2"],
-        },
 
         // ✅ Manpower → HR1 + HR2
         {

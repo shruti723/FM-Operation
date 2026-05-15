@@ -182,7 +182,8 @@ function getCardTitle(card: "all" | "with_issues" | "clean" | "affected_sites") 
 export default function DashboardPage() {
   const [data, setData] = useState<any>(null)
   const [loading, setLoading] = useState(true)
-
+  const [fmRaisedIssues, setFmRaisedIssues] =
+    useState<any[]>([])
   const [cardAnalyticsOpen, setCardAnalyticsOpen] = useState(false)
 
   const [siteFilter, setSiteFilter] = useState("All")
@@ -225,6 +226,27 @@ export default function DashboardPage() {
       router.replace("/login") // IMPORTANT: use replace
     }
   }, [])
+  async function loadFmIssues() {
+
+    try {
+
+      const res =
+        await fetch("/api/checklist/fm-raised-issues")
+
+      const data =
+        await res.json()
+
+      console.log("FM ISSUES API:", data)
+
+      setFmRaisedIssues(
+        data.issues || []
+      )
+
+    } catch (error) {
+
+      console.error(error)
+    }
+  }
 
   async function loadNotifications() {
     const storedUser = sessionStorage.getItem("user")
@@ -283,6 +305,7 @@ export default function DashboardPage() {
     }
 
     loadDashboard()
+    loadFmIssues()
   }, [])
 
   useEffect(() => {
@@ -370,6 +393,60 @@ export default function DashboardPage() {
     } finally {
       setSendingComment(false)
     }
+  }
+  const fmIssueMetrics = {
+    totalIssues:
+      fmRaisedIssues?.length || 0,
+
+    pendingIssues:
+      fmRaisedIssues?.filter(
+        (i: any) =>
+          i.currentStatus === "PENDING"
+      ).length || 0,
+
+    supervisorNotified:
+      fmRaisedIssues?.filter(
+        (i: any) =>
+          i.currentStatus ===
+          "SUPERVISOR_NOTIFIED"
+      ).length || 0,
+
+    hoNotified:
+      fmRaisedIssues?.filter(
+        (i: any) =>
+          i.currentStatus ===
+          "HEAD_OFFICE_NOTIFIED"
+      ).length || 0,
+
+    resolvedIssues:
+      fmRaisedIssues?.filter(
+        (i: any) =>
+          i.currentStatus === "RESOLVED"
+      ).length || 0,
+
+    pending3DaysCount:
+      fmRaisedIssues?.filter(
+        (i: any) => {
+
+          const days =
+            Math.floor(
+              (Date.now() -
+                new Date(
+                  i.createdAt
+                ).getTime()) /
+              (1000 *
+                60 *
+                60 *
+                24)
+            )
+
+          return (
+            days > 3 &&
+            i.currentStatus !==
+            "RESOLVED"
+          )
+        }
+      ).length || 0,
   }
 
   const baseFilteredSubmissions: RecentSubmission[] = useMemo(() => {
@@ -945,7 +1022,7 @@ export default function DashboardPage() {
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white rounded-2xl border p-5 flex flex-col h-[360px]">
+        <div className="bg-white rounded-2xl border p-5 flex flex-col h-[440px]">
 
 
           <div className="space-y-4 overflow-y-auto pr-1 flex-1">
@@ -1009,31 +1086,206 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* 🥧 PIE CHART */}
-        <div className="bg-white rounded-2xl border p-5">
-          <h3 className="font-semibold text-slate-800">Visit Type Breakdown</h3>
-          <p className="text-xs text-slate-500 mb-3">Share of submissions</p>
+        <div className="bg-white rounded-3xl border border-slate-200 p-5">
 
-          <ResponsiveContainer width="100%" height={180}>
-            <PieChart>
-              <Pie
-                data={visitTypeData}
-                dataKey="value"
-                nameKey="name"
-                innerRadius={45}
-                outerRadius={65}
-              >
-                <Cell fill="#4f46e5" />
-                <Cell fill="#06b6d4" />
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </ResponsiveContainer>
+          {/* HEADER */}
 
-          <div className="text-sm mt-2 space-y-1">
-            <p>Site Visit: <b>{siteVisitCount}</b></p>
-            <p>Telephonic: <b>{telephonicCount}</b></p>
+          <div className="flex items-center justify-between mb-6">
+
+            <div>
+
+              <p className="text-xs font-semibold text-red-750 mb-2">
+                Critical Issues
+              </p>
+
+              <p className="text-xs text-slate-500">
+                Pending operational escalations
+              </p>
+            </div>
+
+            <div className="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center">
+
+              <AlertTriangle
+                className="text-red-600"
+                size={22}
+              />
+            </div>
           </div>
+
+          {/* GRAPH */}
+
+          <div className="space-y-4 mb-6">
+
+            {/* Pending */}
+
+            <div>
+
+              <div className="flex items-center justify-between mb-2">
+
+                <p className="text-xs font-medium text-slate-600">
+                  Pending Issues
+                </p>
+
+                <p className="font-bold text-yellow-600">
+                  {fmIssueMetrics?.pendingIssues || 0}
+                </p>
+              </div>
+              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+
+                <div
+                  className="h-full bg-yellow-400 rounded-full"
+                  style={{
+                    width: `${(
+                      ((fmIssueMetrics?.pendingIssues || 0) /
+                        (fmIssueMetrics?.totalIssues || 1)) *
+                      100
+                    )}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Supervisor */}
+
+            <div>
+
+              <div className="flex items-center justify-between mb-2">
+
+                <p className="text-xs font-medium text-slate-600">
+                  Conveyed to Supervisor
+                </p>
+
+                <p className="font-bold text-blue-600">
+                  {fmIssueMetrics?.supervisorNotified || 0}
+                </p>
+              </div>
+
+              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+
+                <div
+                  className="h-full bg-blue-500 rounded-full"
+                  style={{
+                    width: `${(
+                      ((fmIssueMetrics?.supervisorNotified || 0) /
+                        (fmIssueMetrics?.totalIssues || 1)) *
+                      100
+                    )}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* HO Manager */}
+
+            <div>
+
+              <div className="flex items-center justify-between mb-2">
+
+                <p className="text-xs font-medium text-slate-600">
+                  Conveyed to HO Manager
+                </p>
+
+                <p className="font-bold text-purple-600">
+                  {fmIssueMetrics?.hoNotified || 0}
+                </p>
+              </div>
+
+              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+
+                <div
+                  className="h-full bg-purple-500 rounded-full"
+                  style={{
+                    width: `${(
+                      ((fmIssueMetrics?.hoNotified || 0) /
+                        (fmIssueMetrics?.totalIssues || 1)) *
+                      100
+                    )}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Resolved */}
+
+            <div>
+
+              <div className="flex items-center justify-between mb-2">
+
+                <p className="text-xs font-medium text-slate-600">
+                  Resolved
+                </p>
+
+                <p className="font-bold text-green-600">
+                  {fmIssueMetrics?.resolvedIssues || 0}
+                </p>
+              </div>
+
+              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+
+                <div
+                  className="h-full bg-green-500 rounded-full"
+                  style={{
+                    width: `${(
+                      ((fmIssueMetrics?.resolvedIssues || 0) /
+                        (fmIssueMetrics?.totalIssues || 1)) *
+                      100
+                    )}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Pending > 3 */}
+
+            <div>
+
+              <div className="flex items-center justify-between mb-2">
+
+                <p className="text-xs font-medium text-slate-600">
+                  Pending &gt; 3 Days
+                </p>
+
+                <p className="font-bold text-red-600">
+                  {fmIssueMetrics?.pending3DaysCount || 0}
+                </p>
+              </div>
+
+              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+
+                <div
+                  className="h-full bg-red-500 rounded-full"
+                  style={{
+                    width: `${(
+                      ((fmIssueMetrics?.pending3DaysCount || 0) /
+                        (fmIssueMetrics?.totalIssues || 1)) *
+                      100
+                    )}%`,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* FOOTER */}
+
+          <button
+            onClick={() =>
+              window.location.href =
+              "/operations_dashboard/fm-raised-issues"
+            }
+            className="
+            w-full h-10
+            rounded-2xl
+           bg-indigo-100
+hover:bg-indigo-200
+text-indigo-700
+border border-indigo-200
+            font-semibold
+            transition-all
+        "
+          >
+            View Issue
+          </button>
         </div>
         {/* </div> */}
       </div>

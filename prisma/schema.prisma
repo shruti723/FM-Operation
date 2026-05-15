@@ -12,6 +12,7 @@ model User {
   email            String            @unique
   passwordHash     String
   role             UserRole
+    portal           String?
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
   pettyCashRecords PettyCashRecord[]
@@ -21,6 +22,9 @@ wmSentMessages WmManpowerChat[] @relation("WmUserChats")
 
 fmNotifications FmNotification[] @relation("FmUserNotifications")
 wmNotifications WmNotification[] @relation("WmUserNotifications")
+
+fmRaisedIssues FmRaisedIssue[]
+fmIssueHistories FmRaisedIssueHistory[]
 }
 
 model FmSite {
@@ -267,10 +271,8 @@ model FinanceSheetRecord {
   receivedDate           String?
   paymentReceivedDays    Int?
 
-  // ✅ KEEP OLD
   salaryDisbursementDate String?
 
-  // ✅ ADD NEW
   salaryStatus           String?
 
   source                 String?
@@ -282,13 +284,21 @@ model FinanceSheetRecord {
 }
 
 enum UserRole {
-  admin
+fmadmin
   supervisor
-  level1
-  level2
-  level3
+  fmlevel1
+  fmlevel2
+  fmlevel3
   account1
   account2
+  wmadmin
+   wmlevel1
+  wmlevel2
+  wmlevel3
+  admin
+level1
+level2
+level3
 }
 
 enum PaymentStatus {
@@ -432,4 +442,87 @@ model OperationReport {
   note        String
   submissionId String?   // optional link to checklist
   createdAt   DateTime @default(now())
+}
+model FmRaisedIssue {
+  id String @id @default(cuid())
+
+  issueNumber String @unique
+
+  // ✅ REMOVE RELATION
+  siteName String
+
+  issueTitle String?
+
+  observedIssue String
+
+  presentState String?
+
+  priority String? @default("MEDIUM")
+
+  conveyedToSupervisor Boolean @default(false)
+  supervisorAction String?
+  supervisorCutoffDate DateTime?
+
+  conveyedToHeadOffice Boolean @default(false)
+  headOfficeAction String?
+  headOfficeCutoffDate DateTime?
+
+  issueResolved Boolean @default(false)
+
+  resolutionRemark String?
+  resolutionDate DateTime?
+
+  currentStatus FmIssueStatus @default(PENDING)
+
+  isDeleted Boolean @default(false)
+
+  createdById String
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  images FmRaisedIssueImage[]
+  histories FmRaisedIssueHistory[]
+
+  @@map("FmRaisedIssue")
+
+  @@index([currentStatus])
+  @@index([createdAt])
+  @@index([createdById])
+}
+model FmRaisedIssueImage {
+  id String @id @default(cuid())
+
+  issueId String
+  issue FmRaisedIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  imageUrl String
+
+  createdAt DateTime @default(now())
+
+  @@map("FmRaisedIssueImage")
+}
+model FmRaisedIssueHistory {
+  id String @id @default(cuid())
+
+  issueId String
+  issue FmRaisedIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  actionType String
+  actionRemark String?
+
+  actionById String
+  actionBy User @relation(fields: [actionById], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@map("FmRaisedIssueHistory")
+}
+enum FmIssueStatus {
+  PENDING
+  SUPERVISOR_NOTIFIED
+  HEAD_OFFICE_NOTIFIED
+  RESOLVED
+  ESCALATED
 }

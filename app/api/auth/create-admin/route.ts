@@ -10,25 +10,25 @@ export async function GET() {
                 name: "Admin",
                 email: "admin@fm.com",
                 password: "1234",
-                role: UserRole.admin,
+                role: UserRole.fmadmin,
             },
             {
                 name: "HR 1",
                 email: "hr1@fm.com",
                 password: "1234",
-                role: UserRole.level1,
+                role: UserRole.fmlevel1,
             },
             {
                 name: "HR 2",
                 email: "hr2@fm.com",
                 password: "1234",
-                role: UserRole.level2,
+                role: UserRole.fmlevel2,
             },
             {
                 name: "HR 3",
                 email: "hr3@fm.com",
                 password: "1234",
-                role: UserRole.level3,
+                role: UserRole.fmlevel3,
             },
             {
                 name: "Supervisor 1",
@@ -53,6 +53,30 @@ export async function GET() {
                 email: "a2@fm.com",
                 password: "1234",
                 role: UserRole.account2,
+            },
+            {
+                name: "WMAdmin",
+                email: "admin@wm.com",
+                password: "1234",
+                role: UserRole.wmadmin,
+            },
+            {
+                name: "WM HR 1",
+                email: "wm1@wm.com",
+                password: "1234",
+                role: UserRole.wmlevel1,
+            },
+            {
+                name: "WM HR 2",
+                email: "wm2@wm.com",
+                password: "1234",
+                role: UserRole.wmlevel2,
+            },
+            {
+                name: "WM HR 3",
+                email: "wm3@wm.com",
+                password: "1234",
+                role: UserRole.wmlevel3,
             },
         ]
 

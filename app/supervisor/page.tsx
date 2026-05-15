@@ -73,6 +73,16 @@ const adminModules = [
     badge: null,
     available: true,
   },
+  {
+    id: "financeSheet",
+    title: "FinanceSheet last 3 months",
+    desc: "Monthly billing data from accounts team for financial analysis",
+    icon: Wallet,
+    path: "/finance-dashboard",
+    gradient: "from-emerald-500 to-teal-500",
+    badge: null,
+    available: true,
+  },
 ]
 
 const supervisorModules = [
@@ -92,6 +102,15 @@ const supervisorModules = [
     icon: FileText,
     path: "/submissions",
     gradient: "from-emerald-500 to-teal-500",
+    available: true,
+  },
+  {
+    id: "raisedIssue",
+    title: "Raised Issues",
+    desc: "Report and track operational or site issues",
+    icon: Wrench,
+    path: "/hr/raisedIssue",
+    gradient: "from-rose-500 to-red-500",
     available: true,
   },
 

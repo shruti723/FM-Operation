@@ -1,6 +1,6 @@
 "use client"
 
-import { ClipboardList, AlertTriangle, ArrowLeft } from "lucide-react"
+import { ClipboardList, AlertTriangle, ArrowLeft, Wrench } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 
@@ -55,6 +55,19 @@ export default function OperationsLayout({
                         >
                             <AlertTriangle size={18} />
                             Reports
+                        </div>
+                    </Link>
+
+                    <Link href="/operations_dashboard/fm-raised-issues">
+                        <div
+                            className={`flex items-center gap-3 px-4 py-2 rounded-xl cursor-pointer transition
+                            ${pathname.includes("/fm-raised-issues")
+                                    ? "bg-indigo-50 text-indigo-600 font-medium"
+                                    : "text-slate-600 hover:bg-gray-100"
+                                }`}
+                        >
+                            <Wrench size={18} />
+                            Raised Issues
                         </div>
                     </Link>
                 </nav>
