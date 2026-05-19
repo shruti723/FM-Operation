@@ -1381,15 +1381,7 @@ export default function HRDashboardPage() {
                                                     </p>
                                                 </div>
 
-                                                <div className="shrink-0 text-right">
-                                                    <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
-                                                        Pending
-                                                    </span>
 
-                                                    <p className="mt-2 text-xs text-slate-400">
-                                                        No Manpower data
-                                                    </p>
-                                                </div>
                                             </div>
                                         </div>
                                     ))
