@@ -23,8 +23,10 @@ export default function PaymentPage() {
     const [filters, setFilters] = useState({
         search: "",
         month: "All",
-        status: "All",   // Paid / Pending / High Delay
-        delay: "All"     // 0-7 / 8-15 / 15+
+        status: "All",
+        delay: "All",
+        fromDate: "",
+        toDate: "",
     })
     const PAGE_SIZE = 15
     const [page, setPage] = useState(1)
@@ -75,6 +77,20 @@ export default function PaymentPage() {
             // Month
             if (filters.month !== "All" && row.month !== filters.month)
                 return false
+
+            // Date Range - based on dispatch date
+            const rowDate = row.dispatchDate ? new Date(row.dispatchDate) : null
+
+            const from = filters.fromDate
+                ? new Date(filters.fromDate + "T00:00:00")
+                : null
+
+            const to = filters.toDate
+                ? new Date(filters.toDate + "T23:59:59")
+                : null
+
+            if (from && (!rowDate || rowDate < from)) return false
+            if (to && (!rowDate || rowDate > to)) return false
 
 
             // Delay
@@ -220,6 +236,32 @@ export default function PaymentPage() {
                         ))}
                 </select>
 
+                {/* From Date */}
+                <input
+                    type="date"
+                    value={filters.fromDate}
+                    onChange={(e) =>
+                        setFilters(prev => ({
+                            ...prev,
+                            fromDate: e.target.value,
+                        }))
+                    }
+                    className="border px-3 py-2 rounded-md"
+                />
+
+                {/* To Date */}
+                <input
+                    type="date"
+                    value={filters.toDate}
+                    onChange={(e) =>
+                        setFilters(prev => ({
+                            ...prev,
+                            toDate: e.target.value,
+                        }))
+                    }
+                    className="border px-3 py-2 rounded-md"
+                />
+
                 {/* Status */}
                 <select
                     value={filters.status}
@@ -255,7 +297,9 @@ export default function PaymentPage() {
                             search: "",
                             month: "All",
                             status: "All",
-                            delay: "All"
+                            delay: "All",
+                            fromDate: "",
+                            toDate: "",
                         })
                     }
                     className="px-4 py-2 bg-gray-100 rounded hover:bg-gray-200"

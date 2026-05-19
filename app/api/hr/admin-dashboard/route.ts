@@ -162,7 +162,7 @@ export async function GET(req: Request) {
                 const unique = [...new Set(processes)]
 
                 if (unique.length === 0) {
-                    return { label: "Not Required", count: 0, all: [] }
+                    return { label: "-", count: 0, all: [] }
                 }
 
                 const priority = ["Under Process", "Completed", "Not Required"]
@@ -326,6 +326,36 @@ export async function GET(req: Request) {
         })
 
         const latestRecords = Array.from(latestBySite.values())
+
+        /* ---------------- SITES WITHOUT MANPOWER ACTION ---------------- */
+
+        const latestSiteIds = new Set(
+            latestRecords.map((item: any) => item.siteId)
+        )
+
+        const noActionSites = siteDetails
+            .filter((site: any) => {
+                const matchesSearch =
+                    !search || site.site?.toLowerCase().includes(search)
+
+                const matchesSiteType =
+                    siteType === "ALL" ||
+                    String(site.siteCategory || "").toUpperCase() === siteType
+
+                return (
+                    matchesSearch &&
+                    matchesSiteType &&
+                    !latestSiteIds.has(site.siteId)
+                )
+            })
+            .map((site: any) => ({
+                siteId: site.siteId,
+                site: site.site,
+                authorised: site.required,
+                siteCategory: site.siteCategory,
+                remark: site.siteRemark || "-",
+                nextRenewalDate: site.nextRenewalDate,
+            }))
 
         /* ---------------- SUMMARY FROM LATEST RECORDS ONLY ---------------- */
 
@@ -640,6 +670,8 @@ export async function GET(req: Request) {
                 deployed: item.deployed,
             }))
 
+
+
         const criticalSites = [...dashboardRecords]
             .filter((item: any) => {
                 const processList = Array.isArray(item.processList)
@@ -827,6 +859,7 @@ export async function GET(req: Request) {
             processData,
             renewalRiskData,
             designationShortageData,
+            noActionSites,
         })
     } catch (error: any) {
         console.error("🔥 ADMIN DASHBOARD ERROR:", error)

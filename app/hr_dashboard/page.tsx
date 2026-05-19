@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
+import { ShieldCheck } from "lucide-react"
 import Link from "next/link"
 import {
     AlertTriangle,
@@ -103,6 +104,7 @@ type DashboardData = {
     designationShortageData: any[]
     recentActivity: any[]
     latestRecords: any[]
+    noActionSites: any[]
 }
 
 /* ------------------------------ HELPERS ------------------------------ */
@@ -957,7 +959,7 @@ export default function HRDashboardPage() {
 
 
                     <ChartCard
-                        title="Top Needed Sites"
+                        title="Needed Sites"
                         subtitle="Highest recruitment / manpower requirement"
                         icon={Users}
                     >
@@ -1269,7 +1271,7 @@ export default function HRDashboardPage() {
                 </div>
 
                 {/* ACTION LISTS */}
-                <div className="mb-7 grid grid-cols-1 gap-5 xl:grid-cols-2">
+                <div className="mb-7 grid grid-cols-1 gap-5 xl:grid-cols-3">
                     <ChartCard
                         title="Recruitment Action List"
                         subtitle="Sites where recruitment is needed"
@@ -1328,9 +1330,8 @@ export default function HRDashboardPage() {
                                                     {index + 1}. {item.site}
                                                 </p>
                                                 <p className="mt-1 text-xs text-slate-500">
-                                                    Authorised{" "}
-                                                    {item.authorised} /
-                                                    Deployed {item.deployed}
+                                                    Authorised {item.authorised} / Deployed{" "}
+                                                    {item.deployed}
                                                 </p>
                                             </div>
 
@@ -1350,7 +1351,52 @@ export default function HRDashboardPage() {
                         </div>
                     </ChartCard>
 
+                    <ChartCard
+                        title={`Sites Without Manpower Action (${data?.noActionSites?.length || 0})`}
+                        subtitle="Sites where manpower submission is not available"
+                        icon={ShieldCheck}
+                    >
+                        <div className="max-h-[520px] overflow-y-auto pr-2">
+                            <div className="space-y-3">
+                                {data?.noActionSites?.length ? (
+                                    data.noActionSites.map((item: any, index: number) => (
+                                        <div
+                                            key={item.siteId}
+                                            className="rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4"
+                                        >
+                                            <div className="flex items-start justify-between gap-4">
+                                                <div className="min-w-0">
+                                                    <p className="font-black text-slate-950">
+                                                        {index + 1}. {item.site}
+                                                    </p>
 
+                                                    <p className="mt-1 text-sm text-slate-500">
+                                                        Authorised {formatNumber(item.authorised || 0)}
+                                                    </p>
+
+                                                    <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-400">
+                                                        Remark: {item.remark || "-"}
+                                                    </p>
+                                                </div>
+
+                                                <div className="shrink-0 text-right">
+                                                    <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">
+                                                        Pending
+                                                    </span>
+
+                                                    <p className="mt-2 text-xs text-slate-400">
+                                                        No Manpower data
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <EmptyState text="All sites have manpower action" />
+                                )}
+                            </div>
+                        </div>
+                    </ChartCard>
                 </div>
 
                 {/* ADVANCED MASTER TABLE */}
