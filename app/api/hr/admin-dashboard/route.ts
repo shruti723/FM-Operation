@@ -622,7 +622,13 @@ export async function GET(req: Request) {
         /* ---------------- EXTRA DASHBOARD DATA ---------------- */
 
         const allNeeded = [...dashboardRecords]
-            .sort((a, b) => (b.needed || 0) - (a.needed || 0))
+            .filter((item: any) => {
+                return (
+                    toNumber(item.needed) > 0 &&
+                    !isRecruitmentCompleted(item)
+                )
+            })
+            .sort((a, b) => toNumber(b.needed) - toNumber(a.needed))
 
 
         const recentActivity = [...filteredDetails]
@@ -647,13 +653,18 @@ export async function GET(req: Request) {
             }))
 
         const topNeededSites = [...dashboardRecords]
-            .filter((item: any) => toNumber(item.needed) > 0)
+            .filter((item: any) => {
+                return (
+                    toNumber(item.needed) > 0 &&
+                    !isRecruitmentCompleted(item)
+                )
+            })
             .sort((a: any, b: any) => toNumber(b.needed) - toNumber(a.needed))
             .map((item: any) => ({
                 siteId: item.siteId,
-                submissionId: item.submissionId, // ✅ IMPORTANT
+                submissionId: item.submissionId,
                 site: item.site,
-                needed: item.needed,
+                needed: toNumber(item.needed),
                 processLabel: item.processLabel,
                 riskLevel: item.riskLevel,
             }))
@@ -719,19 +730,26 @@ export async function GET(req: Request) {
 
         const processMap: Record<string, number> = {}
 
-        dashboardRecords.forEach((item: any) => {
-            const processes = Array.isArray(item.processList)
-                ? item.processList
-                : []
+        dashboardRecords
+            .filter((item: any) => {
+                return (
+                    toNumber(item.needed) > 0 &&
+                    !isRecruitmentCompleted(item)
+                )
+            })
+            .forEach((item: any) => {
+                const processes = Array.isArray(item.processList)
+                    ? item.processList
+                    : []
 
-            if (processes.length === 0) {
-                processMap["Not Required"] = (processMap["Not Required"] || 0) + 1
-            } else {
-                processes.forEach((process: string) => {
-                    processMap[process] = (processMap[process] || 0) + 1
-                })
-            }
-        })
+                if (processes.length === 0) {
+                    processMap["Not Required"] = (processMap["Not Required"] || 0) + 1
+                } else {
+                    processes.forEach((process: string) => {
+                        processMap[process] = (processMap[process] || 0) + 1
+                    })
+                }
+            })
 
         const processData = Object.entries(processMap).map(([name, value]) => ({
             name,
@@ -769,64 +787,71 @@ export async function GET(req: Request) {
             }
         > = {}
 
-        dashboardRecords.forEach((item: any) => {
-            const site = sites.find((s: any) => s.id === item.siteId)
-            if (!site) return
-
-            const latestSubmission = site.manpowerSubmissions
-                ?.filter((sub: any) => sub.id === item.submissionId)?.[0]
-
-            const map: Record<string, any> = {}
-
-                ; (site.manpowerTemplate || []).forEach((template: any) => {
-                    const key = template.designation || "Unknown"
-
-                    if (!map[key]) {
-                        map[key] = {
-                            authorised: 0,
-                            deployed: 0,
-                            needed: 0,
-                        }
-                    }
-
-                    map[key].authorised += toNumber(template.authorised)
-                })
-
-                ; (latestSubmission?.items || []).forEach((subItem: any) => {
-                    const key = subItem.designation || "Unknown"
-
-                    if (!map[key]) {
-                        map[key] = {
-                            authorised: 0,
-                            deployed: 0,
-                            needed: 0,
-                        }
-                    }
-
-                    map[key].deployed += toNumber(subItem.deployed)
-                    map[key].needed += toNumber(subItem.needed)
-                })
-
-            Object.entries(map).forEach(([designation, value]: any) => {
-                if (!designationMap[designation]) {
-                    designationMap[designation] = {
-                        designation,
-                        authorised: 0,
-                        deployed: 0,
-                        shortage: 0,
-                        needed: 0,
-                    }
-                }
-
-                designationMap[designation].authorised += value.authorised
-                designationMap[designation].deployed += value.deployed
-                designationMap[designation].needed += value.needed
-                designationMap[designation].shortage += Math.max(
-                    value.authorised - value.deployed,
-                    0
+        dashboardRecords
+            .filter((item: any) => {
+                return (
+                    toNumber(item.needed) > 0 &&
+                    !isRecruitmentCompleted(item)
                 )
             })
-        })
+            .forEach((item: any) => {
+                const site = sites.find((s: any) => s.id === item.siteId)
+                if (!site) return
+
+                const latestSubmission = site.manpowerSubmissions
+                    ?.filter((sub: any) => sub.id === item.submissionId)?.[0]
+
+                const map: Record<string, any> = {}
+
+                    ; (site.manpowerTemplate || []).forEach((template: any) => {
+                        const key = template.designation || "Unknown"
+
+                        if (!map[key]) {
+                            map[key] = {
+                                authorised: 0,
+                                deployed: 0,
+                                needed: 0,
+                            }
+                        }
+
+                        map[key].authorised += toNumber(template.authorised)
+                    })
+
+                    ; (latestSubmission?.items || []).forEach((subItem: any) => {
+                        const key = subItem.designation || "Unknown"
+
+                        if (!map[key]) {
+                            map[key] = {
+                                authorised: 0,
+                                deployed: 0,
+                                needed: 0,
+                            }
+                        }
+
+                        map[key].deployed += toNumber(subItem.deployed)
+                        map[key].needed += toNumber(subItem.needed)
+                    })
+
+                Object.entries(map).forEach(([designation, value]: any) => {
+                    if (!designationMap[designation]) {
+                        designationMap[designation] = {
+                            designation,
+                            authorised: 0,
+                            deployed: 0,
+                            shortage: 0,
+                            needed: 0,
+                        }
+                    }
+
+                    designationMap[designation].authorised += value.authorised
+                    designationMap[designation].deployed += value.deployed
+                    designationMap[designation].needed += value.needed
+                    designationMap[designation].shortage += Math.max(
+                        value.authorised - value.deployed,
+                        0
+                    )
+                })
+            })
 
         const designationShortageData = Object.values(designationMap)
             .filter((item: any) => toNumber(item.needed) > 0)

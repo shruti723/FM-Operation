@@ -313,7 +313,7 @@ export default function HRDashboardPage() {
 
     const [designationPage, setDesignationPage] = useState(0)
 
-    const DESIGNATION_PAGE_SIZE = 5
+    const DESIGNATION_PAGE_SIZE = 4
 
     const [tablePage, setTablePage] = useState(1)
     const TABLE_PAGE_SIZE = 10
@@ -394,6 +394,55 @@ export default function HRDashboardPage() {
         const start = siteChartPage * PAGE_SIZE
         return list.slice(start, start + PAGE_SIZE)
     }, [data?.chartData, siteChartPage])
+
+    const MultiLineXAxisTick = ({ x, y, payload }: any) => {
+        const value = String(payload.value || "")
+
+        const words = value.split(" ")
+        const lines: string[] = []
+        let currentLine = ""
+
+        words.forEach((word) => {
+            const testLine = currentLine ? `${currentLine} ${word}` : word
+
+            // control line length here
+            if (testLine.length > 14) {
+                if (currentLine) lines.push(currentLine)
+                currentLine = word
+            } else {
+                currentLine = testLine
+            }
+        })
+
+        if (currentLine) lines.push(currentLine)
+
+        // keep only 3 lines max
+        const finalLines =
+            lines.length > 3
+                ? [...lines.slice(0, 2), `${lines.slice(2).join(" ").slice(0, 18)}...`]
+                : lines
+
+        return (
+            <g transform={`translate(${x},${y})`}>
+                <text
+                    textAnchor="middle"
+                    fill="#475569"
+                    fontSize={11}
+                    fontWeight={500}
+                >
+                    {finalLines.map((line, index) => (
+                        <tspan
+                            key={index}
+                            x={0}
+                            dy={index === 0 ? 12 : 14}
+                        >
+                            {line}
+                        </tspan>
+                    ))}
+                </text>
+            </g>
+        )
+    }
 
     const maxSiteChartPage = Math.max(
         Math.ceil((data?.chartData?.length || 0) / PAGE_SIZE) - 1,
@@ -908,50 +957,7 @@ export default function HRDashboardPage() {
                         </ChartCard>
                     </div>
 
-                    {/* <ChartCard
-                        title="Deployment Health"
-                        subtitle="Overall deployment percentage"
-                        icon={Gauge}
-                    >
-                        <div className="h-[360px]">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <RadialBarChart
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius="70%"
-                                    outerRadius="100%"
-                                    barSize={18}
-                                    data={deploymentGaugeData}
-                                    startAngle={90}
-                                    endAngle={-270}
-                                >
-                                    <RadialBar
-                                        background
-                                        dataKey="value"
-                                        cornerRadius={20}
-                                    />
-                                    <text
-                                        x="50%"
-                                        y="47%"
-                                        textAnchor="middle"
-                                        dominantBaseline="middle"
-                                        className="fill-slate-950 text-4xl font-black"
-                                    >
-                                        {summary?.deploymentPercent || 0}%
-                                    </text>
-                                    <text
-                                        x="50%"
-                                        y="58%"
-                                        textAnchor="middle"
-                                        dominantBaseline="middle"
-                                        className="fill-slate-400 text-sm"
-                                    >
-                                        Deployed
-                                    </text>
-                                </RadialBarChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </ChartCard> */}
+
                 </div>
 
                 {/* ROW 2 CHARTS */}
@@ -963,16 +969,16 @@ export default function HRDashboardPage() {
                         subtitle="Highest recruitment / manpower requirement"
                         icon={Users}
                     >
-                        <div className="h-[340px]">
+                        <div className="h-[390px]">
                             {data?.topNeededSites?.length ? (
                                 <ResponsiveContainer width="100%" height="100%">
                                     <BarChart
                                         data={data.topNeededSites}
                                         margin={{
-                                            left: 10,
-                                            right: 20,
-                                            top: 10,
-                                            bottom: 40,
+                                            left: 0,
+                                            right: 10,
+                                            top: 5,
+                                            bottom: 20,
                                         }}
                                     >
                                         <CartesianGrid
@@ -982,18 +988,16 @@ export default function HRDashboardPage() {
 
                                         <XAxis
                                             dataKey="site"
-                                            tick={{ fontSize: 11 }}
                                             interval={0}
-                                            angle={-20}
-                                            textAnchor="end"
-                                            height={80}
+                                            height={55}
+                                            tick={<MultiLineXAxisTick />}
                                         />
 
                                         <YAxis tick={{ fontSize: 12 }} />
 
                                         <Tooltip content={<CustomTooltip />} />
 
-                                        <Legend />
+                                        <Legend verticalAlign="bottom" height={20} />
 
                                         <Bar
                                             dataKey="needed"
@@ -1039,18 +1043,18 @@ export default function HRDashboardPage() {
                             </div>
                         }
                     >
-                        <div className="h-[480px]">
+                        <div className="h-[390px]">
                             {visibleDesignationData.length ? (
                                 <ResponsiveContainer width="100%" height="100%">
                                     <BarChart
                                         data={visibleDesignationData}
                                         margin={{
-                                            top: 5,
-                                            right: 20,
-                                            left: 0,
-                                            bottom: 55,
+                                            top: 0,
+                                            right: 10,
+                                            left: -10,
+                                            bottom: 20,
                                         }}
-                                        barCategoryGap="22%"
+                                        barCategoryGap="18%"
                                     >
                                         <CartesianGrid
                                             strokeDasharray="3 3"
@@ -1059,11 +1063,9 @@ export default function HRDashboardPage() {
 
                                         <XAxis
                                             dataKey="designation"
-                                            tick={{ fontSize: 11 }}
                                             interval={0}
-                                            angle={-25}
-                                            textAnchor="end"
-                                            height={90}
+                                            height={55}
+                                            tick={<MultiLineXAxisTick />}
                                         />
 
                                         <YAxis
@@ -1080,7 +1082,7 @@ export default function HRDashboardPage() {
                                             name="Authorised"
                                             fill="#2563eb"
                                             radius={[8, 8, 0, 0]}
-                                            barSize={24}
+                                            barSize={32}
                                         />
 
                                         <Bar
@@ -1088,7 +1090,7 @@ export default function HRDashboardPage() {
                                             name="Deployed"
                                             fill="#10b981"
                                             radius={[8, 8, 0, 0]}
-                                            barSize={24}
+                                            barSize={32}
                                         />
 
                                         <Bar
@@ -1096,7 +1098,7 @@ export default function HRDashboardPage() {
                                             name="Needed"
                                             fill="#f97316"
                                             radius={[8, 8, 0, 0]}
-                                            barSize={24}
+                                            barSize={32}
                                         />
                                     </BarChart>
                                 </ResponsiveContainer>

@@ -267,11 +267,6 @@ export default function AdminFmRaisedIssuesPage() {
                 <h1 className="text-4xl font-bold text-slate-900">
                     FM Raised Issues
                 </h1>
-
-                <p className="text-slate-500 mt-2">
-                    Admin monitoring dashboard
-                    for all supervisors
-                </p>
             </div>
 
             {/* METRICS */}
