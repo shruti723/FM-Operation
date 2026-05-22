@@ -27,5 +27,5 @@ export const sites = [
     "MPSEDC Gwalior Malanpur Lift O&M",
     "MPSEDC Jabalpur Bargihills Lift O&M",
     "Badnagar Restaurant (MP Tourism)",
-    "Jabalpur MRF"
+    "IIML Incubation Center / IIM Lucknow Indore Smart Seed Center"
 ]

@@ -1437,7 +1437,7 @@ export default function HRDashboardPage() {
                                                 <p className="font-bold text-slate-950">
                                                     {item.site}
                                                 </p>
-                                                <p className="mt-1 line-clamp-1 max-w-[280px] text-xs text-slate-400">
+                                                <p className="mt-2 line-clamp-2 max-w-[280px] text-xs text-slate-400">
                                                     {item.siteRemark || "-"}
                                                 </p>
                                             </td>
