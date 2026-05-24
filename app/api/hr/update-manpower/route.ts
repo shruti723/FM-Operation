@@ -139,7 +139,7 @@ export async function POST(req: Request) {
         ========================== */
         const incomingDesignations = manpowerList.map((i: any) => i.designation)
 
-        if (role === "level1" || role === "level2") {
+        if (role === "level1" || role === "slevel2") {
             for (const existing of safeSubmission.items) {
                 if (!incomingDesignations.includes(existing.designation)) {
                     await prisma.fmManpowerSubmissionItem.delete({

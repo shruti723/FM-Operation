@@ -7,77 +7,98 @@ export async function GET() {
     try {
         const usersToCreate = [
             {
-                name: "Admin",
-                email: "admin@fm.com",
-                password: "1234",
-                role: UserRole.fmadmin,
-            },
-            {
-                name: "HR 1",
-                email: "hr1@fm.com",
-                password: "1234",
-                role: UserRole.fmlevel1,
-            },
-            {
-                name: "HR 2",
-                email: "hr2@fm.com",
-                password: "1234",
-                role: UserRole.fmlevel2,
-            },
-            {
-                name: "HR 3",
-                email: "hr3@fm.com",
-                password: "1234",
-                role: UserRole.fmlevel3,
-            },
-            {
-                name: "Supervisor 1",
+                name: "Nitesh",
                 email: "nitesh@fm.com",
                 password: "1234",
                 role: UserRole.supervisor,
+                portal: "FM",
             },
             {
-                name: "Supervisor 2",
+                name: "Supervisor",
+                email: "supervisor@fm.com",
+                password: "1234",
+                role: UserRole.supervisor,
+                portal: "FM",
+            },
+            {
+                name: "Naveen",
                 email: "naveen@fm.com",
                 password: "1234",
                 role: UserRole.supervisor,
+                portal: "FM",
             },
             {
                 name: "Account 1",
                 email: "a1@fm.com",
                 password: "1234",
                 role: UserRole.account1,
+                portal: "FM",
             },
             {
                 name: "Account 2",
                 email: "a2@fm.com",
                 password: "1234",
                 role: UserRole.account2,
+                portal: "FM",
             },
             {
-                name: "WMAdmin",
+                name: "Aditi Agarwal",
                 email: "admin@wm.com",
                 password: "1234",
-                role: UserRole.wmadmin,
+                role: UserRole.admin,
+                portal: "WM",
             },
             {
-                name: "WM HR 1",
-                email: "wm1@wm.com",
+                name: "Business Development",
+                email: "hr1@wm.com",
                 password: "1234",
-                role: UserRole.wmlevel1,
+                role: UserRole.level1,
+                portal: "WM",
             },
             {
-                name: "WM HR 2",
-                email: "wm2@wm.com",
+                name: "Operations Team",
+                email: "hr2@wm.com",
                 password: "1234",
-                role: UserRole.wmlevel2,
+                role: UserRole.level2,
+                portal: "WM",
             },
             {
-                name: "WM HR 3",
-                email: "wm3@wm.com",
+                name: "Recruitment Team",
+                email: "hr3@wm.com",
                 password: "1234",
-                role: UserRole.wmlevel3,
+                role: UserRole.level3,
+                portal: "WM",
             },
+            {
+                name: "Pavanjeet Saluja",
+                email: "admin@fm.com",
+                password: "1234",
+                role: UserRole.admin,
+                portal: "FM",
+            },
+            {
+                name: "Business Development",
+                email: "hr1@fm.com",
+                password: "1234",
+                role: UserRole.level1,
+                portal: "FM",
+            },
+            {
+                name: "Operations Team",
+                email: "hr2@fm.com",
+                password: "1234",
+                role: UserRole.level2,
+                portal: "FM",
+            },
+            {
+                name: "Recruitment Team",
+                email: "hr3@fm.com",
+                password: "1234",
+                role: UserRole.level3,
+                portal: "FM",
+            },
+
+
         ]
 
         const createdUsers = []
@@ -96,6 +117,7 @@ export async function GET() {
                         email: u.email,
                         passwordHash: hashedPassword,
                         role: u.role,
+                        portal: u.portal,
                     },
                 })
                 createdUsers.push(user)

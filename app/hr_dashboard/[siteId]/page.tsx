@@ -175,23 +175,23 @@ export default function SiteDetailsPage() {
                     <div>
                         <p className="text-gray-500">Site Name</p>
                         <p className="font-semibold text-gray-900">
-                            {data.site.name}
+                            {data?.site?.name || "-"}
                         </p>
                     </div>
 
                     <div>
                         <p className="text-gray-500">Start Date</p>
-                        <p>{formatDate(data.site.startDate)}</p>
+                        <p>{formatDate(data?.site?.startDate)}</p>
                     </div>
 
                     <div>
                         <p className="text-gray-500">Last Renewal</p>
-                        <p>{formatDate(data.site.lastRenewalDate)}</p>
+                        <p>{formatDate(data?.site?.lastRenewalDate)}</p>
                     </div>
 
                     <div>
                         <p className="text-gray-500">Next Renewal</p>
-                        <p>{formatDate(data.site.nextRenewalDate)}</p>
+                        <p>{formatDate(data?.site?.nextRenewalDate)}</p>
                     </div>
 
                 </div>
