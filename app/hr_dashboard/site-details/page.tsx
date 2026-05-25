@@ -23,7 +23,7 @@ function TableCard({ title, children }: any) {
             <div className="px-6 py-4 border-b font-semibold text-slate-800">
                 {title}
             </div>
-            <div className="min-h-[500px] flex flex-col">
+            <div className="min-h-[500px] flex flex-col overflow-hidden">
                 {children}
             </div>
         </div>
@@ -120,7 +120,7 @@ export default function SiteDetailsPage() {
             </div>
 
             {/* Filters */}
-            <div className="flex flex-wrap items-center gap-3 bg-white p-4 rounded-xl border shadow-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-3 bg-white p-4 rounded-xl border shadow-sm">
 
                 <input
                     placeholder="Search by site name..."
@@ -129,7 +129,7 @@ export default function SiteDetailsPage() {
                         setSearch(e.target.value)
                         setSitePage(1)
                     }}
-                    className="border px-4 py-2 rounded-lg text-sm w-60"
+                    className="border px-4 py-2 rounded-lg text-sm w-full lg:w-60"
                 />
 
 
@@ -141,7 +141,7 @@ export default function SiteDetailsPage() {
                         setStartDate(e.target.value)
                         setSitePage(1)
                     }}
-                    className="border px-3 py-2 rounded-lg text-sm"
+                    className="border px-3 py-2 rounded-lg text-sm w-full lg:w-auto"
                 />
 
                 <input
@@ -151,7 +151,7 @@ export default function SiteDetailsPage() {
                         setEndDate(e.target.value)
                         setSitePage(1)
                     }}
-                    className="border px-3 py-2 rounded-lg text-sm"
+                    className="border px-3 py-2 rounded-lg text-sm w-full lg:w-auto"
                 />
 
                 <select
@@ -160,7 +160,7 @@ export default function SiteDetailsPage() {
                         setSiteType(e.target.value)
                         setSitePage(1)
                     }}
-                    className="border px-4 py-2 rounded-lg text-sm"
+                    className="border px-4 py-2 rounded-lg text-sm w-full lg:w-auto"
                 >
                     <option value="all">All Types</option>
                     <option value="EXTERNAL">External</option>
@@ -176,71 +176,73 @@ export default function SiteDetailsPage() {
             <TableCard title={`Site Details (${filteredSites.length})`}>
 
 
-                <table className="w-full text-sm">
-                    <thead className="bg-gray-50 text-xs text-gray-500 uppercase">
-                        <tr>
-                            <th className="p-3 text-left">Site</th>
-                            <th className="p-3 text-center">Start Date</th>
-                            <th className="p-3 text-center">Last Renewal</th>
-                            <th className="p-3 text-center">Next Renewal</th>
-                            <th className="p-3 text-center">Total Authorised</th>
-                            <th className="p-3 text-left">Remark</th>
-                            <th className="p-3 text-center">View</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {sitePaginated?.map((site: any, i: number) => (
-                            <tr key={i} className="border-t hover:bg-gray-50 transition">
-
-                                {/* Site */}
-                                <td className="p-3 font-medium text-slate-800">
-                                    {site.site}
-                                </td>
-
-                                {/* Dates */}
-                                <td className="p-3 text-center">
-                                    {formatDate(site.startDate)}
-                                </td>
-
-                                <td className="p-3 text-center">
-                                    {formatDate(site.lastRenewalDate)}
-                                </td>
-
-                                <td className="p-3 text-center">
-                                    {formatDate(site.nextRenewalDate)}
-                                </td>
-
-                                {/* Authorised */}
-                                <td className="p-3 text-center font-medium">
-                                    {site.required}
-                                </td>
-
-                                <td className="p-3">
-                                    <div className="max-w-[320px] text-sm text-gray-600 leading-6 break-words">
-                                        {site.siteRemark || "-"}
-                                    </div>
-                                </td>
-
-                                {/* Action */}
-                                <td className="p-3 text-center">
-                                    <button
-                                        onClick={() =>
-                                            router.push(`/hr_dashboard/${site.siteId}?type=hr1`)
-                                        }
-                                        className="flex items-center justify-center p-2 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition"
-                                    >
-                                        <Eye className="w-5 h-5 text-blue-600" />
-                                    </button>
-                                </td>
-
+                <div className="overflow-x-auto">
+                    <table className="w-full min-w-[900px] text-sm">
+                        <thead className="bg-gray-50 text-xs text-gray-500 uppercase">
+                            <tr>
+                                <th className="p-3 text-left">Site</th>
+                                <th className="p-3 text-center">Start Date</th>
+                                <th className="p-3 text-center">Last Renewal</th>
+                                <th className="p-3 text-center">Next Renewal</th>
+                                <th className="p-3 text-center">Total Authorised</th>
+                                <th className="p-3 text-left">Remark</th>
+                                <th className="p-3 text-center">View</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+
+                        <tbody>
+                            {sitePaginated?.map((site: any, i: number) => (
+                                <tr key={i} className="border-t hover:bg-gray-50 transition">
+
+                                    {/* Site */}
+                                    <td className="p-3 font-medium text-slate-800">
+                                        {site.site}
+                                    </td>
+
+                                    {/* Dates */}
+                                    <td className="p-3 text-center">
+                                        {formatDate(site.startDate)}
+                                    </td>
+
+                                    <td className="p-3 text-center">
+                                        {formatDate(site.lastRenewalDate)}
+                                    </td>
+
+                                    <td className="p-3 text-center">
+                                        {formatDate(site.nextRenewalDate)}
+                                    </td>
+
+                                    {/* Authorised */}
+                                    <td className="p-3 text-center font-medium">
+                                        {site.required}
+                                    </td>
+
+                                    <td className="p-3">
+                                        <div className="max-w-[320px] text-sm text-gray-600 leading-6 break-words">
+                                            {site.siteRemark || "-"}
+                                        </div>
+                                    </td>
+
+                                    {/* Action */}
+                                    <td className="p-3 text-center">
+                                        <button
+                                            onClick={() =>
+                                                router.push(`/hr_dashboard/${site.siteId}?type=hr1`)
+                                            }
+                                            className="flex items-center justify-center p-2 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition"
+                                        >
+                                            <Eye className="w-5 h-5 text-blue-600" />
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
 
                 {/* Pagination */}
-                <div className="flex justify-between items-center p-4 mt-auto border-t">
+                <div className="flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-center p-4 mt-auto border-t">
 
                     <button
                         disabled={sitePage === 1}

@@ -258,20 +258,20 @@ export default function AdminFmRaisedIssuesPage() {
 
 
     return (
-        <div className="p-6 bg-slate-50 min-h-screen">
+        <div className="p-4 sm:p-6 bg-slate-50 min-h-screen">
 
             {/* HEADER */}
 
             <div className="mb-8">
 
-                <h1 className="text-4xl font-bold text-slate-900">
+                <h1 className="text-2xl sm:text-4xl font-bold text-slate-900">
                     FM Raised Issues
                 </h1>
             </div>
 
             {/* METRICS */}
 
-            <div className="grid grid-cols-6 gap-5 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-4 sm:gap-5 mb-8">
 
                 <MetricCard
                     title="Total Issues"
@@ -327,7 +327,7 @@ export default function AdminFmRaisedIssuesPage() {
 
             <div className="bg-white rounded-3xl border border-slate-200 p-5 mb-6">
 
-                <div className="flex items-center justify-between mb-5">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
 
                     <div className="flex items-center gap-2">
 
@@ -358,7 +358,7 @@ export default function AdminFmRaisedIssuesPage() {
                     </button>
                 </div>
 
-                <div className="grid grid-cols-7 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 gap-4">
 
                     {/* SEARCH */}
 
@@ -681,7 +681,7 @@ export default function AdminFmRaisedIssuesPage() {
 
                 {/* PAGINATION */}
 
-                <div className="flex items-center justify-between p-5 border-t">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 sm:p-5 border-t">
 
                     <p className="text-sm text-slate-500">
                         Showing{" "}
@@ -738,13 +738,12 @@ export default function AdminFmRaisedIssuesPage() {
 
             {openView && selectedIssue && (
 
-                <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-6">
+                <div className="fixed inset-0 z-[9999] bg-black/40 flex items-center justify-center p-4 sm:p-6">
 
                     <div className="bg-white w-full max-w-5xl rounded-2xl max-h-[92vh] overflow-y-auto">
 
                         {/* ================= HEADER ================= */}
-
-                        <div className="sticky top-0 bg-white border-b border-slate-200 px-8 py-6 flex items-center justify-between rounded-t-3xl">
+                        <div className="sticky top-0 bg-white border-b border-slate-200 px-4 sm:px-8 py-4 sm:py-6 flex items-start sm:items-center justify-between gap-3 rounded-t-3xl">
 
                             <div>
 
@@ -778,7 +777,7 @@ export default function AdminFmRaisedIssuesPage() {
 
                             {/* ================= DETAILS GRID ================= */}
 
-                            <div className="grid grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                                 <DetailCard
                                     label="Issue Number"

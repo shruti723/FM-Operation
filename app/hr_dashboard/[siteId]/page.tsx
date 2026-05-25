@@ -38,9 +38,6 @@ export default function SiteDetailsPage() {
     const [data, setData] = useState<any>(null)
     const [isHR1, setIsHR1] = useState(false)
 
-    const [messages, setMessages] = useState<any[]>([])
-    const [newMessage, setNewMessage] = useState("")
-
     const [onlyNeeded, setOnlyNeeded] = useState(false)
     const [processFilter, setProcessFilter] = useState("all")
     const [siteType, setSiteType] = useState("all")
@@ -111,7 +108,7 @@ export default function SiteDetailsPage() {
     if (!data) return <div className="p-6">Loading...</div>
 
     return (
-        <div className="min-h-screen bg-gray-50 p-6 space-y-6">
+        <div className="min-h-screen bg-gray-50 p-4 sm:p-6 space-y-6">
 
             {/* 🔙 BACK BUTTON */}
             <button
@@ -127,7 +124,7 @@ export default function SiteDetailsPage() {
                 <h1 className="text-2xl font-bold">Site Details</h1>
 
 
-                <div className="flex flex-wrap gap-3 mt-3 bg-white p-4 rounded-xl border shadow-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-3 mt-3 bg-white p-4 rounded-xl border shadow-sm">
 
                     {/* Needed */}
                     <label className="flex items-center gap-2 text-sm cursor-pointer">
@@ -143,7 +140,7 @@ export default function SiteDetailsPage() {
                         <select
                             value={processFilter}
                             onChange={(e) => setProcessFilter(e.target.value)}
-                            className="border px-3 py-2 rounded-lg text-sm"
+                            className="border px-3 py-2 rounded-lg text-sm w-full lg:w-auto"
                         >
                             <option value="all">All Process</option>
                             <option value="Completed">Completed</option>
@@ -159,7 +156,7 @@ export default function SiteDetailsPage() {
                             setProcessFilter("all")
                             setSiteType("all")
                         }}
-                        className="px-3 py-2 text-sm rounded-lg border bg-gray-100 hover:bg-gray-200"
+                        className="px-3 py-2 text-sm rounded-lg border bg-gray-100 hover:bg-gray-200 w-full lg:w-auto"
                     >
                         Clear
                     </button>
@@ -170,7 +167,7 @@ export default function SiteDetailsPage() {
             {/* 🔹 SITE INFO */}
             <div className="bg-white p-6 rounded-2xl border shadow-sm">
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm">
 
                     <div>
                         <p className="text-gray-500">Site Name</p>
@@ -209,7 +206,7 @@ export default function SiteDetailsPage() {
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <table className="w-full min-w-[900px] text-sm">
 
                         <thead className="bg-gray-50 text-xs uppercase text-gray-500">
                             <tr>

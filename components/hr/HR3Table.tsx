@@ -208,7 +208,7 @@ export default function HR3Table() {
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-3 mb-4">
 
                         <input
                             placeholder="Search site..."
@@ -217,7 +217,7 @@ export default function HR3Table() {
                                 setSearch(e.target.value)
                                 setPage(1)
                             }}
-                            className="h-11 w-[240px] rounded-xl border border-gray-200 bg-white px-4 text-sm outline-none focus:border-blue-300"
+                            className="h-11 w-full lg:w-[240px] rounded-xl border border-gray-200 bg-white px-4 text-sm outline-none focus:border-blue-300"
                         />
 
                         <span className="text-sm text-gray-500 font-medium">Filter:</span>
@@ -342,7 +342,7 @@ export default function HR3Table() {
                     </div>
 
                     {/* TABLE */}
-                    <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                    <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-x-auto">
 
                         <table className="w-full text-sm table-fixed min-w-[1100px]">
 
@@ -459,7 +459,7 @@ export default function HR3Table() {
                         selected && (
                             <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
 
-                                <div className="bg-white p-6 rounded-xl w-[1200px] max-w-[95vw] max-h-[85vh] overflow-auto">
+                                <div className="bg-white p-4 sm:p-6 rounded-xl w-[1200px] max-w-[95vw] max-h-[85vh] overflow-auto">
 
                                     <h3 className="text-lg font-semibold mb-4">
                                         Manpower Details
@@ -468,7 +468,7 @@ export default function HR3Table() {
 
 
                                     {/* HR3 EDITABLE SECTION */}
-                                    <div className="mt-6 border rounded-xl overflow-hidden">
+                                    <div className="mt-6 border rounded-xl overflow-x-auto">
                                         <div className="min-w-[1100px]">
 
                                             <table className="w-full text-sm table-fixed min-w-[1100px]">

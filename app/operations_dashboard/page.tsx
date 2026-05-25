@@ -815,7 +815,7 @@ export default function DashboardPage() {
 
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">
@@ -826,7 +826,7 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 text-slate-500 relative notification-wrapper self-start">
+        <div className="flex items-center gap-3 text-slate-500 relative notification-wrapper self-start z-[9999]">
           <button
             onClick={() => setNotificationOpen((prev) => !prev)}
             className="relative w-11 h-11 rounded-xl border border-slate-200 bg-white flex items-center justify-center hover:bg-slate-50 transition"
@@ -840,7 +840,7 @@ export default function DashboardPage() {
           </button>
 
           {notificationOpen && (
-            <div className="absolute top-12 right-0 w-80 bg-white border rounded-2xl shadow-xl z-20 overflow-hidden">
+            <div className="fixed top-[200px] left-4 right-4 sm:absolute sm:top-12 sm:left-auto sm:right-0 sm:w-80 bg-white border rounded-2xl shadow-xl z-[9999] overflow-hidden">
               <div className="px-4 py-3 border-b font-semibold text-slate-800">
                 Notifications
               </div>
@@ -1360,7 +1360,7 @@ border border-indigo-200
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border p-5 flex flex-col h-[420px]">
+        <div className="bg-white rounded-2xl border p-5 flex flex-col min-h-[360px] lg:h-[420px]">
           <h3 className="font-semibold text-slate-800 mb-3">
             Site Issues
           </h3>
@@ -1401,7 +1401,7 @@ border border-indigo-200
           )}
         </div>
 
-        <div className="bg-white rounded-2xl border p-5 flex flex-col h-[610px]">
+        <div className="bg-white rounded-2xl border p-5 flex flex-col min-h-[420px] lg:h-[610px]">
           <div className="flex items-center gap-2 mb-4">
             <MessageSquare size={18} />
             <h3 className="font-semibold text-slate-800">Latest Discussion</h3>

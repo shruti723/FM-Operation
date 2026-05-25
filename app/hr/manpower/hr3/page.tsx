@@ -121,15 +121,16 @@ export default function HR3ManpowerPage() {
     }
 
     return (
-        <div className="max-w-4xl mx-auto">
+        <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-4">
 
-            <h1 className="text-2xl font-semibold mb-4">HR3 Recruitment</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold mb-4">
+                HR3 Recruitment
+            </h1>
 
             <form onSubmit={handleSubmit} className="space-y-6">
 
-                {/* 🔥 SITE DROPDOWN */}
                 <div>
-                    <label>Site Name</label>
+                    <label className="block mb-1 text-sm font-medium">Site Name</label>
                     <select
                         value={form.siteName}
                         onChange={(e) => {
@@ -137,7 +138,7 @@ export default function HR3ManpowerPage() {
                             setForm({ ...form, siteName: site })
                             fetchSiteData(site)
                         }}
-                        className="w-full border px-3 py-2 rounded"
+                        className="w-full border px-3 py-2 rounded text-sm sm:text-base"
                     >
                         <option value="">Select Site</option>
                         {siteList.map(site => (
@@ -146,16 +147,14 @@ export default function HR3ManpowerPage() {
                     </select>
                 </div>
 
-                {/* 🔥 FORM */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                     <div>
-                        <label>Recruitment Process</label>
+                        <label className="block mb-1 text-sm font-medium">Recruitment Process</label>
                         <select
-                            name="recruitmentProcess"
                             value={form.recruitmentProcess}
                             onChange={(e) => setForm({ ...form, recruitmentProcess: e.target.value })}
-                            className="w-full border px-3 py-2"
+                            className="w-full border px-3 py-2 rounded text-sm sm:text-base"
                         >
                             <option value="">Select</option>
                             <option>Ongoing</option>
@@ -165,45 +164,45 @@ export default function HR3ManpowerPage() {
                     </div>
 
                     <div>
-                        <label>Responsible</label>
+                        <label className="block mb-1 text-sm font-medium">Responsible</label>
                         <input
                             value={form.responsible}
                             onChange={(e) => setForm({ ...form, responsible: e.target.value })}
-                            className="w-full border px-3 py-2"
+                            className="w-full border px-3 py-2 rounded text-sm sm:text-base"
                         />
                     </div>
 
                     <div>
-                        <label>Cutoff Date</label>
+                        <label className="block mb-1 text-sm font-medium">Cutoff Date</label>
                         <input
                             type="date"
                             value={form.cutoffDate}
                             onChange={(e) => setForm({ ...form, cutoffDate: e.target.value })}
-                            className="w-full border px-3 py-2"
+                            className="w-full border px-3 py-2 rounded text-sm sm:text-base"
                         />
                     </div>
 
                     <div>
-                        <label>Total Shortage</label>
+                        <label className="block mb-1 text-sm font-medium">Total Shortage</label>
                         <input
                             value={form.total}
                             readOnly
-                            className="w-full border px-3 py-2 bg-gray-100"
+                            className="w-full border px-3 py-2 rounded bg-gray-100 text-sm sm:text-base"
                         />
                     </div>
 
-                    <div className="col-span-2">
-                        <label>Remarks</label>
+                    <div className="md:col-span-2">
+                        <label className="block mb-1 text-sm font-medium">Remarks</label>
                         <textarea
                             value={form.remarks}
                             onChange={(e) => setForm({ ...form, remarks: e.target.value })}
-                            className="w-full border px-3 py-2"
+                            className="w-full border px-3 py-2 rounded min-h-[100px] text-sm sm:text-base"
                         />
                     </div>
 
                 </div>
 
-                <Button type="submit" className="w-full">
+                <Button type="submit" className="w-full sm:w-auto sm:px-10">
                     {loading ? "Saving..." : "Submit"}
                 </Button>
 
