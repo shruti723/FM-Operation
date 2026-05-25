@@ -43,16 +43,7 @@ const adminModules = [
     available: true,
   },
 
-  // {
-  //   id: "accounts",
-  //   title: "Finance",
-  //   desc: "Invoices, billing, vendor payments & financial summaries",
-  //   icon: BookOpen,
-  //   path: "/account-dashboard",
-  //   gradient: "from-amber-500 to-orange-500",
-  //   badge: null,
-  //   available: true,
-  // },
+
   {
     id: "financeSheet",
     title: "Finance",
@@ -73,16 +64,7 @@ const adminModules = [
     badge: null,
     available: true,
   },
-  {
-    id: "financeSheet",
-    title: "FinanceSheet last 3 months",
-    desc: "Monthly billing data from accounts team for financial analysis",
-    icon: Wallet,
-    path: "/finance-dashboard",
-    gradient: "from-emerald-500 to-teal-500",
-    badge: null,
-    available: true,
-  },
+
 ]
 
 const supervisorModules = [
