@@ -25,6 +25,15 @@ wmNotifications WmNotification[] @relation("WmUserNotifications")
 
 fmRaisedIssues FmRaisedIssue[]
 fmIssueHistories FmRaisedIssueHistory[]
+
+dailySiteReports  DailySiteReport[]
+travelVisitPlans  TravelVisitPlan[]
+costLeakReports   CostLeakReport[]
+costSavingReports CostSavingReport[]
+
+amitojCommandTargets AmitojCommandTarget[]
+amitojSiteControls   AmitojSiteControl[]
+amitojTravelPlans    AmitojTravelVisitPlan[]
 }
 
 model FmSite {
@@ -289,8 +298,7 @@ fmadmin
   fmlevel1
   fmlevel2
   fmlevel3
-  account1
-  account2
+  site_supervisor
   wmadmin
    wmlevel1
   wmlevel2
@@ -299,6 +307,14 @@ fmadmin
 level1
 level2
 level3
+Ravi
+Suyesh
+Mahendra
+Lakhan
+Deepak
+Amitoj
+account1
+account2
 }
 
 enum PaymentStatus {
@@ -525,4 +541,201 @@ enum FmIssueStatus {
   HEAD_OFFICE_NOTIFIED
   RESOLVED
   ESCALATED
+}
+
+model DailySiteReport {
+  id                      String   @id @default(cuid())
+
+  date                    DateTime
+  siteName                String
+  projectHead             String?
+
+  manpowerAuthorized      String?
+  deployed                String?
+  needed                   String?
+
+  billSubmittedDate       DateTime?
+  billAmountAuthorised    Float?
+  billAmountClaimed       Float?
+  paymentStatus           String?
+  paymentCreditDate       DateTime?
+
+  salariesPaidForMonth    String?
+  salaryRelatedIssue      String?
+
+  operationalRisks        String?
+  risksIfAny              String?
+  operationalStatus       String?
+
+  hrIssue                 String?
+  issueDetails            String?
+
+  clientStatus            String?
+  siteStatus              String?
+
+  createdById             String
+  createdBy               User     @relation(fields: [createdById], references: [id])
+
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model TravelVisitPlan {
+  id                String   @id @default(cuid())
+
+  personTravelling String
+  siteToVisit      String
+  purpose          String?
+  problemToAddress String?
+  expectedOutcome  String?
+  travelDate       DateTime?
+  estimatedCost    Float?
+
+  approvedByAmitoj Boolean?
+  issueResolved    Boolean?
+  whatWasResolved  String?
+  stillPending     String?
+  followUpRequired Boolean?
+  mom              String?
+  finalOutcome     String?
+
+  createdById      String
+  createdBy        User     @relation(fields: [createdById], references: [id])
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model CostLeakReport {
+  id               String   @id @default(cuid())
+
+  site             String
+  leakageType      String?
+  description      String?
+  monthlyImpact    Float?
+  rootCause        String?
+  correctiveAction String?
+  owner            String?
+  deadline         DateTime?
+  status           String?
+
+  createdById      String
+  createdBy        User     @relation(fields: [createdById], references: [id])
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model CostSavingReport {
+  id                    String   @id @default(cuid())
+
+  site                  String
+  reductionSavingType   String?
+  description           String?
+  monthlyImpact         Float?
+  owner                 String?
+  deadline              DateTime?
+  status                String?
+
+  createdById           String
+  createdBy             User     @relation(fields: [createdById], references: [id])
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+enum ReportStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  BLOCKED
+}
+
+enum YesNo {
+  YES
+  NO
+}
+
+enum TrafficStatus {
+  GREEN
+  YELLOW
+  RED
+}
+model AmitojCommandTarget {
+  id              String   @id @default(cuid())
+
+  targetArea      String
+  targetValue     String?
+  actual          String?
+  needed            String?
+  status          String?
+
+  mdContextReason String?
+  nextAction      String?
+  deadline        DateTime?
+  supportNeeded   String?
+
+  createdById     String
+  createdBy       User     @relation(fields: [createdById], references: [id])
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AmitojSiteControl {
+  id                     String   @id @default(cuid())
+
+  site                   String
+  coordinator            String?
+
+  authorisedAmount       Float?
+  underBillingAmount     Float?
+  commitmentDate         DateTime?
+
+  billingStatus          String?
+  siteStatus             String?
+  clientControl          String?
+  politicalRisk          String?
+  coordinatorPerformance String?
+
+  riskMdContext          String?
+  lastAction             String?
+  nextAction             String?
+
+  owner                  String?
+  deadline               DateTime?
+
+  createdById            String
+  createdBy              User     @relation(fields: [createdById], references: [id])
+
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model AmitojTravelVisitPlan {
+  id                String   @id @default(cuid())
+
+  personTravelling String
+  siteToVisit      String
+
+  purpose          String?
+  problemToAddress String?
+  expectedOutcome  String?
+
+  travelDate       DateTime?
+  estimatedCost    Float?
+
+  visitOutcome     String?
+  issueResolved    Boolean?
+  whatWasResolved  String?
+  stillPending     String?
+  followUpRequired Boolean?
+  mom              String?
+  finalOutcome     String?
+
+  createdById      String
+  createdBy        User     @relation(fields: [createdById], references: [id])
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 }

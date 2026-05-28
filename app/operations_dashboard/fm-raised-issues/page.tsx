@@ -152,14 +152,15 @@ export default function AdminFmRaisedIssuesPage() {
                                 24)
                         );
 
+                    const isPending =
+                        issue.currentStatus !== "RESOLVED";
+
                     const matchesPending3Days =
-                        pending3DaysFilter ===
-                            "ALL"
+                        pending3DaysFilter === "ALL"
                             ? true
-                            : pending3DaysFilter ===
-                                "YES"
-                                ? issueDays > 3
-                                : issueDays <= 3;
+                            : pending3DaysFilter === "YES"
+                                ? isPending && issueDays > 3
+                                : isPending && issueDays <= 3;
 
                     const issueDate =
                         new Date(issue.createdAt);
@@ -554,7 +555,7 @@ export default function AdminFmRaisedIssuesPage() {
                                 </th>
 
                                 <th className="text-left p-4">
-                                    Supervisor
+                                    Role
                                 </th>
 
                                 <th className="text-left p-4">

@@ -50,12 +50,8 @@ export default function LoginPage() {
       sessionStorage.setItem("user", JSON.stringify(foundUser))
 
       const role = foundUser.role
-      const userEmail = foundUser.email?.toLowerCase()
-      const portal = foundUser.portal?.toLowerCase()
 
-      if (portal === "fm" && userEmail === "supervisor@fm.com") {
-        router.push("/checklist/supervisor-site-checklist")
-      } else if (role === "account2") {
+      if (role === "account2") {
         router.push("/petty-cash")
       } else if (role === "account1") {
         router.push("/hr")

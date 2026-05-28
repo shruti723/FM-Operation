@@ -94,6 +94,224 @@ function formatReadableLabel(text: string) {
         .replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
+function isSiteSupervisorDetail(detail: DetailData | null) {
+    if (!detail) return false
+
+    return detail.answers?.some((a) =>
+        [
+            "Date Time of Assessment",
+            "Was work started on time today?",
+            "How many housekeeping staff were present today?",
+            "Material Shortage Details",
+            "Water Jar Supply Details",
+            "Damaged Equipment Details",
+            "Any support required from head office?",
+        ].includes(a.questionText)
+    )
+}
+
+const siteSupervisorSections = [
+    {
+        title: "Basic Details",
+        match: [
+            "Date Time of Assessment",
+            "Site Name",
+            "Name of Site Supervisor",
+            "Was work started on time today?",
+            "Work Not Started On Time Reason",
+        ],
+    },
+    {
+        title: "Staff Attendance",
+        match: [
+            "How many housekeeping staff were present today?",
+            "Is any staff on weekly off?",
+            "Weekly Off Staff Details",
+            "Were all required staff present as per duty plan?",
+            "Absent Staff Details",
+            "Was attendance recorded properly?",
+            "Attendance Not Recorded Reason",
+            "Were staff wearing proper uniform / ID card, if applicable?",
+            "Uniform ID Issue Reason",
+        ],
+    },
+    {
+        title: "Housekeeping Work",
+        match: [
+            "Was office cleaning completed properly today?",
+            "Were toilets / washrooms cleaned properly?",
+            "Were tables, chairs, doors, windows, and office furniture dusted?",
+            "Were entrance, corridor, reception, and common areas cleaned?",
+            "Was garbage collected and disposed of properly?",
+            "Is any cleaning work still pending?",
+            "Reason",
+        ],
+    },
+    {
+        title: "Material & Consumables",
+        match: [
+            "Are cleaning materials available in sufficient quantity?",
+            "Material Shortage Details",
+            "Are toilet consumables available?",
+            "Toilet Consumables Not Available Reason",
+            "Is there any shortage of housekeeping material?",
+        ],
+    },
+    {
+        title: "Drinking Water & Pantry",
+        match: [
+            "Is drinking water available for staff and visitors?",
+            "Were water jars / bottles supplied as required?",
+            "Water Jar Supply Details",
+            "Is the drinking water area clean?",
+            "Was tea / coffee service provided as required?",
+            "Was pantry area clean and organized?",
+            "Were meeting refreshments provided, if required?",
+        ],
+    },
+    {
+        title: "Equipment & Safety",
+        match: [
+            "Are cleaning tools and equipment in working condition?",
+            "Cleaning Tools Not Working Reason",
+            "Is any equipment damaged or not working?",
+            "Damaged Equipment Details",
+            "Were staff following basic safety while working?",
+            "Basic Safety Not Followed Reason",
+            "Were wet floor / caution boards used during cleaning, if required?",
+            "Caution Board Not Used Reason",
+            "Was any unsafe condition noticed at site?",
+            "Unsafe Condition Action Taken",
+        ],
+    },
+    {
+        title: "Client Complaint & HO Support",
+        match: [
+            "Did any MPIDC officer / client give complaint or observation today?",
+            "Complaint",
+            "Any support required from head office?",
+            "Head Office",
+            "Mention complaint / observation",
+        ],
+    },
+]
+
+function SiteSupervisorDetailView({ detail }: { detail: DetailData }) {
+    const answers = detail.answers || []
+
+    const problemAnswers = answers.filter((a) => {
+        const q = a.questionText?.toLowerCase() || ""
+        const v = a.answerValue?.toLowerCase() || ""
+
+        return (
+            v === "no" ||
+            q.includes("reason") ||
+            q.includes("shortage") ||
+            q.includes("damaged") ||
+            q.includes("unsafe") ||
+            q.includes("complaint") ||
+            q.includes("support")
+        )
+    })
+
+    return (
+        <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="p-4 rounded-2xl border bg-indigo-50">
+                    <p className="text-xs text-indigo-500">Site</p>
+                    <p className="font-bold text-slate-900">{detail.site}</p>
+                </div>
+                <div className="p-4 rounded-2xl border bg-slate-50">
+                    <p className="text-xs text-slate-500">Supervisor</p>
+                    <p className="font-bold">{detail.supervisorName}</p>
+                </div>
+                <div className="p-4 rounded-2xl border bg-slate-50">
+                    <p className="text-xs text-slate-500">Date</p>
+                    <p className="font-bold">{detail.date}</p>
+                </div>
+                <div className="p-4 rounded-2xl border bg-slate-50">
+                    <p className="text-xs text-slate-500">Time</p>
+                    <p className="font-bold">{detail.time || "-"}</p>
+                </div>
+            </div>
+
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 overflow-hidden">
+                <div className="px-4 py-3 font-bold text-amber-800">
+                    Problem Highlights
+                </div>
+
+                <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {problemAnswers.length === 0 ? (
+                        <div className="text-sm text-slate-500">No major issue highlighted</div>
+                    ) : (
+                        problemAnswers.map((a) => (
+                            <div key={a.id} className="rounded-xl bg-white border p-3">
+                                <p className="text-xs font-semibold text-slate-500">
+                                    {a.questionText}
+                                </p>
+                                <p className="text-sm font-medium text-slate-900 mt-1">
+                                    {a.answerValue || "-"}
+                                </p>
+                            </div>
+                        ))
+                    )}
+                </div>
+            </div>
+
+            {siteSupervisorSections.map((section) => {
+                const sectionAnswers = answers.filter((a) =>
+                    section.match.some((m) =>
+                        a.questionText?.toLowerCase().includes(m.toLowerCase())
+                    )
+                )
+
+                if (sectionAnswers.length === 0) return null
+
+                return (
+                    <div key={section.title} className="rounded-2xl border overflow-hidden">
+                        <div className="px-4 py-3 bg-slate-100 font-bold text-slate-800">
+                            {section.title}
+                        </div>
+
+                        <div className="divide-y">
+                            {sectionAnswers.map((ans) => (
+                                <div
+                                    key={ans.id}
+                                    className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-3 p-4 hover:bg-slate-50"
+                                >
+                                    <div>
+                                        <p className="text-sm font-semibold text-slate-800">
+                                            {ans.questionText}
+                                        </p>
+                                        {ans.answerReason && (
+                                            <p className="text-xs text-slate-500 mt-1">
+                                                Reason: {ans.answerReason}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <span
+                                            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${ans.answerValue === "No"
+                                                ? "bg-rose-50 text-rose-700"
+                                                : ans.answerValue === "Yes"
+                                                    ? "bg-emerald-50 text-emerald-700"
+                                                    : "bg-slate-100 text-slate-700"
+                                                }`}
+                                        >
+                                            {ans.answerValue || "-"}
+                                        </span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )
+            })}
+        </div>
+    )
+}
+
 export default function ReportsPage() {
     const [data, setData] = useState<any>(null)
     const [loading, setLoading] = useState(true)
@@ -709,45 +927,82 @@ export default function ReportsPage() {
                                     </div>
                                 </div>
 
-                                {["Communication", "Site Visit", "Telephonic", "Store", "Basic Details"].map(
-                                    (section) => {
-                                        const sectionAnswers = detail.answers.filter(
-                                            (a) => a.sectionName === section
-                                        )
-
-                                        if (sectionAnswers.length === 0) return null
-
-                                        return (
-                                            <div key={section} className="rounded-2xl border overflow-hidden">
-                                                <div className="px-4 py-3 bg-slate-100 font-semibold text-slate-800">
-                                                    {section}
-                                                </div>
-
-                                                <div className="overflow-x-auto">
-                                                    <table className="w-full text-sm">
-                                                        <thead className="bg-slate-50 text-slate-600">
-                                                            <tr>
-                                                                <th className="p-3 text-left">Question</th>
-                                                                <th className="p-3 text-left">Answer</th>
-                                                                <th className="p-3 text-left">Reason</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            {sectionAnswers.map((ans) => (
-                                                                <tr key={ans.id} className="border-t">
-                                                                    <td className="p-3">
-                                                                        {ans.questionText || "-"}
-                                                                    </td>
-                                                                    <td className="p-3 font-medium">{ans.answerValue || "-"}</td>
-                                                                    <td className="p-3">{ans.answerReason || "-"}</td>
-                                                                </tr>
-                                                            ))}
-                                                        </tbody>
-                                                    </table>
-                                                </div>
+                                {isSiteSupervisorDetail(detail) ? (
+                                    <SiteSupervisorDetailView detail={detail} />
+                                ) : (
+                                    <>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div className="p-4 rounded-xl border">
+                                                <p className="text-xs text-slate-500">Site Visit Conducted</p>
+                                                <p className="font-medium">{detail.siteVisitConducted || "-"}</p>
                                             </div>
-                                        )
-                                    }
+
+                                            {detail.siteVisitConducted === "Yes" && (
+                                                <div className="p-4 rounded-xl border">
+                                                    <p className="text-xs text-slate-500">Site Name</p>
+                                                    <p className="font-medium">{detail.site || "-"}</p>
+                                                </div>
+                                            )}
+
+                                            {detail.siteVisitConducted !== "Yes" && (
+                                                <div className="p-4 rounded-xl border">
+                                                    <p className="text-xs text-slate-500">Reason</p>
+                                                    <p className="font-medium">{detail.siteVisitReason || "-"}</p>
+                                                </div>
+                                            )}
+
+                                            <div className="p-4 rounded-xl border">
+                                                <p className="text-xs text-slate-500">Telephonic Calling</p>
+                                                <p className="font-medium">{detail.telephonicCalling || "-"}</p>
+                                            </div>
+
+                                            <div className="p-4 rounded-xl border">
+                                                <p className="text-xs text-slate-500">Telephonic Site / Incharge</p>
+                                                <p className="font-medium">
+                                                    {detail.telephonicSiteName || "-"} / {detail.telephonicIncharge || "-"}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {["Communication", "Site Visit", "Telephonic", "Store", "Basic Details"].map(
+                                            (section) => {
+                                                const sectionAnswers = detail.answers.filter(
+                                                    (a) => a.sectionName === section
+                                                )
+
+                                                if (sectionAnswers.length === 0) return null
+
+                                                return (
+                                                    <div key={section} className="rounded-2xl border overflow-hidden">
+                                                        <div className="px-4 py-3 bg-slate-100 font-semibold text-slate-800">
+                                                            {section}
+                                                        </div>
+
+                                                        <div className="overflow-x-auto">
+                                                            <table className="w-full text-sm">
+                                                                <thead className="bg-slate-50 text-slate-600">
+                                                                    <tr>
+                                                                        <th className="p-3 text-left">Question</th>
+                                                                        <th className="p-3 text-left">Answer</th>
+                                                                        <th className="p-3 text-left">Reason</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    {sectionAnswers.map((ans) => (
+                                                                        <tr key={ans.id} className="border-t">
+                                                                            <td className="p-3">{ans.questionText || "-"}</td>
+                                                                            <td className="p-3 font-medium">{ans.answerValue || "-"}</td>
+                                                                            <td className="p-3">{ans.answerReason || "-"}</td>
+                                                                        </tr>
+                                                                    ))}
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                )
+                                            }
+                                        )}
+                                    </>
                                 )}
 
                                 <div className="rounded-2xl border overflow-hidden">

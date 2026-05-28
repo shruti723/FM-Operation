@@ -292,7 +292,11 @@ export default function SupervisorPage() {
                           onClick={(e) => {
                             e.stopPropagation()
                             setOpen(false)
-                            router.push(`/submissions?id=${n.submissionId}`)
+                            if (user.role === "site_supervisor") {
+                              router.push(`/site-supervisor/submissions?id=${n.submissionId}`)
+                            } else {
+                              router.push(`/submissions?id=${n.submissionId}`)
+                            }
                           }}
                           className="px-4 py-3 border-b last:border-none hover:bg-slate-50 cursor-pointer bg-blue-50"
                         >
@@ -366,15 +370,27 @@ export default function SupervisorPage() {
 
         {/* Module grid */}
         < div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" >
-          {
-            modules.map((mod) => (
-              <ModuleCard
-                key={mod.id}
-                mod={mod}
-                onClick={() => mod.available && router.push(mod.path)}
-              />
-            ))
-          }
+          {modules.map((mod) => (
+            <ModuleCard
+              key={mod.id}
+              mod={mod}
+              onClick={() => {
+                if (!mod.available) return
+
+                if (mod.id === "checklist" && user.role === "site_supervisor") {
+                  router.push("/checklist/supervisor-site-checklist")
+                  return
+                }
+
+                if (mod.id === "submissions" && user.role === "site_supervisor") {
+                  router.push("/submissions/site-supervisor")
+                  return
+                }
+
+                router.push(mod.path)
+              }}
+            />
+          ))}
         </div >
 
 
