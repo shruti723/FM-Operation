@@ -36,7 +36,7 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     "next.config.js"
-, "app/api/finance-dashboard"  ],
+, "app/api/finance-dashboard", "app/api/finance/category3-collections"  ],
   "exclude": [
     "node_modules"
   ]

@@ -214,28 +214,6 @@ export default function HR2Table() {
                 </p>
             </div>
 
-            <div className="flex gap-2 mb-4">
-                <button
-                    onClick={() => setActiveTab("manpower")}
-                    className={`px-4 py-2 rounded ${activeTab === "manpower"
-                        ? "bg-blue-600 text-white"
-                        : "bg-gray-200"
-                        }`}
-                >
-                    Manpower
-                </button>
-
-                {/* <button
-                    onClick={() => setActiveTab("finance")}
-                    className={`px-4 py-2 rounded ${activeTab === "finance"
-                        ? "bg-blue-600 text-white"
-                        : "bg-gray-200"
-                        }`}
-                >
-                    Finance
-                </button> */}
-            </div>
-
             {activeTab === "manpower" && (
                 <div className="bg-white rounded-xl shadow-sm border p-5">
 
@@ -335,7 +313,7 @@ export default function HR2Table() {
                     </div>
 
                     {/* CARDS (FIXED TO YOUR REQUIREMENT) */}
-                    <div className="grid grid-cols-3 gap-6 mb-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
 
                         {/* Total Authorized */}
                         <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
@@ -381,9 +359,8 @@ export default function HR2Table() {
                     </div>
 
                     {/* TABLE */}
-                    <div className="overflow-hidden rounded-xl border">
-
-                        <table className="w-full text-sm">
+                    <div className="overflow-x-auto rounded-xl border">
+                        <table className="w-full min-w-[750px] text-sm">
 
                             <thead className="bg-gray-50 text-gray-600">
                                 <tr>
@@ -487,163 +464,177 @@ export default function HR2Table() {
                 </div>
             )}
 
-            {activeTab === "finance" && (
-                <HR2Finance />
-            )}
+
 
             {/* MODAL */}
-            {
-                selected && (
-                    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                        <div className="bg-white rounded-2xl shadow-2xl w-[1000px] max-h-[90vh] overflow-y-auto p-6">
-                            {/* HEADER */}
-                            <div className="flex justify-between items-center mb-4 border-b pb-3">
-                                <h2 className="text-xl font-semibold">
-                                    Manpower Details - {selected.siteName}
-                                </h2>
-                                <button
-                                    onClick={() => setSelected(null)}
-                                    className="text-gray-500 hover:text-black"
-                                >
-                                    ✖
-                                </button>
-                            </div>
-                            {/* TABLE HEADER */}
-                            <div className="grid grid-cols-12 text-sm font-semibold mb-2 text-gray-600">
-                                <div className="col-span-3">Designation</div>
-                                <div className="col-span-2 text-center">Auth</div>
-                                <div className="col-span-2 text-center">Deployed</div>
+            {/* MODAL */}
+            {selected && (
+                <div className="fixed inset-0 bg-black/50 flex items-start sm:items-center justify-center z-50 p-3 sm:p-6 overflow-y-auto">
+                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-[1200px] max-h-[90vh] overflow-y-auto p-4 sm:p-6">
 
-                                <div className="col-span-3 text-center">Needed</div>
-                            </div>
-                            {/* ROWS */}
-                            {selected.manpowerList.map((mp, index) => (
-                                <div
-                                    key={index}
-                                    className="grid grid-cols-12 gap-2 mb-2 items-center"
-                                >
-                                    {/* HR1 VIEW */}
-                                    <div className="col-span-3">{mp.designation}</div>
+                        {/* HEADER */}
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4 border-b pb-3">
+                            <h2 className="text-lg sm:text-xl font-semibold">
+                                Manpower Details - {selected.siteName}
+                            </h2>
 
-                                    <div className="col-span-2 text-center">
-                                        {mp.authorised}
-                                    </div>
-                                    {/* HR2 EDIT */}
-                                    <input
-                                        type="number"
-                                        value={mp.deployed ?? ""}
-                                        disabled={!editMode}
-                                        onChange={(e) => {
-                                            const updated = [...selected.manpowerList]
-                                            const val = Math.max(0, Number(e.target.value))
+                            <button
+                                onClick={() => setSelected(null)}
+                                className="text-gray-500 hover:text-black self-end sm:self-auto"
+                            >
+                                ✖
+                            </button>
+                        </div>
 
-                                            updated[index].deployed = val
-                                            updated[index].shortage =
-                                                updated[index].authorised - val
+                        {/* SIDE BY SIDE SECTION */}
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-                                            setSelected({
-                                                ...selected,
-                                                manpowerList: updated,
-                                            })
-                                        }}
-                                        className="col-span-2 border rounded px-2 py-1"
-                                    />
+                            {/* LEFT SIDE - HR1 + HR2 DATA */}
+                            <div className="border rounded-xl p-4">
+                                <h3 className="font-semibold mb-3 text-gray-700">
+                                    Deployment Details
+                                </h3>
 
+                                <div className="overflow-x-auto">
+                                    <div className="min-w-[560px]">
 
+                                        {/* TABLE HEADER */}
+                                        <div className="grid grid-cols-12 text-sm font-semibold mb-2 text-gray-600">
+                                            <div className="col-span-3">Designation</div>
+                                            <div className="col-span-2 text-center">Auth</div>
+                                            <div className="col-span-2 text-center">Deployed</div>
+                                            <div className="col-span-3 text-center">Needed</div>
+                                        </div>
 
-                                    <input
-                                        type="number"
-                                        value={mp.needed ?? ""}
-                                        disabled={!editMode}
-                                        onChange={(e) => {
-                                            const updated = [...selected.manpowerList]
-                                            updated[index].needed = Math.max(0, Number(e.target.value))
-
-                                            setSelected({
-                                                ...selected,
-                                                manpowerList: updated,
-                                            })
-                                        }}
-                                        className="col-span-3 border rounded px-2 py-1"
-                                    />
-                                </div>
-                            ))}
-                            {/* HR3 DATA PER DESIGNATION */}
-                            <div className="mt-6 border rounded-xl overflow-hidden">
-
-                                <table className="w-full text-sm">
-                                    <thead className="bg-gray-100 text-gray-600">
-                                        <tr>
-                                            <th className="px-4 py-2">Designation</th>
-                                            <th className="px-4 py-2">Process</th>
-                                            <th className="px-4 py-2">Responsible</th>
-                                            <th className="px-4 py-2">Cutoff</th>
-                                            <th className="px-4 py-2">Remarks</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
+                                        {/* ROWS */}
                                         {selected.manpowerList.map((mp, index) => (
-                                            <tr key={index} className="border-t">
+                                            <div
+                                                key={index}
+                                                className="grid grid-cols-12 gap-2 mb-2 items-center"
+                                            >
+                                                {/* HR1 VIEW */}
+                                                <div className="col-span-3 text-sm">
+                                                    {mp.designation}
+                                                </div>
 
-                                                <td className="px-4 py-2">{mp.designation}</td>
+                                                <div className="col-span-2 text-center text-sm">
+                                                    {mp.authorised}
+                                                </div>
 
-                                                <td className="px-4 py-2">
-                                                    <input
-                                                        value={mp.recruitmentProcess || ""}
-                                                        readOnly
-                                                        className="w-full border rounded px-2 py-1 bg-gray-100"
-                                                    />
-                                                </td>
+                                                {/* HR2 EDIT - ONLY DEPLOYED */}
+                                                <input
+                                                    type="number"
+                                                    value={mp.deployed ?? ""}
+                                                    disabled={!editMode}
+                                                    onChange={(e) => {
+                                                        const updated = [...selected.manpowerList]
+                                                        const val = Math.max(0, Number(e.target.value))
 
-                                                <td className="px-4 py-2">
-                                                    <input
-                                                        value={mp.responsible || ""}
-                                                        readOnly
-                                                        className="w-full border rounded px-2 py-1 bg-gray-100"
-                                                    />
-                                                </td>
+                                                        updated[index].deployed = val
+                                                        updated[index].shortage =
+                                                            updated[index].authorised - val
 
-                                                <td className="px-4 py-2">
-                                                    <input
-                                                        value={mp.cutoffDate || ""}
-                                                        readOnly
-                                                        className="w-full border rounded px-2 py-1 bg-gray-100"
-                                                    />
-                                                </td>
+                                                        setSelected({
+                                                            ...selected,
+                                                            manpowerList: updated,
+                                                        })
+                                                    }}
+                                                    className="col-span-2 border rounded px-2 py-1 disabled:bg-gray-100"
+                                                />
 
-                                                <td className="px-4 py-2">
-                                                    <input
-                                                        value={mp.remarks || ""}
-                                                        readOnly
-                                                        className="w-full border rounded px-2 py-1 bg-gray-100"
-                                                    />
-                                                </td>
-
-                                            </tr>
+                                                {/* HR2 VIEW ONLY - NEEDED NOW BELONGS TO HR3 */}
+                                                <input
+                                                    type="number"
+                                                    value={mp.needed ?? ""}
+                                                    readOnly
+                                                    disabled
+                                                    className="col-span-3 border rounded px-2 py-1 bg-gray-100 text-gray-600 cursor-not-allowed"
+                                                />
+                                            </div>
                                         ))}
-                                    </tbody>
-                                </table>
+                                    </div>
+                                </div>
                             </div>
 
-                            {/* BUTTONS */}
-                            <div className="flex justify-end gap-3 mt-6 border-t pt-4">
+                            {/* RIGHT SIDE - HR3 DATA */}
+                            <div className="border rounded-xl p-4">
+                                <h3 className="font-semibold mb-3 text-gray-700">
+                                    HR3 Recruitment Details
+                                </h3>
 
-                                <Button onClick={() => setSelected(null)}>
-                                    Close
-                                </Button>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full min-w-[700px] text-sm">
+                                        <thead className="bg-gray-100 text-gray-600">
+                                            <tr>
+                                                <th className="px-4 py-2 text-left">Designation</th>
+                                                <th className="px-4 py-2 text-left">Process</th>
+                                                <th className="px-4 py-2 text-left">Responsible</th>
+                                                <th className="px-4 py-2 text-left">Cutoff</th>
+                                                <th className="px-4 py-2 text-left">Remarks</th>
+                                            </tr>
+                                        </thead>
 
-                                {editMode && (
-                                    <Button onClick={handleSubmit}>
-                                        Save Changes
-                                    </Button>
-                                )}
+                                        <tbody>
+                                            {selected.manpowerList.map((mp, index) => (
+                                                <tr key={index} className="border-t">
+                                                    <td className="px-4 py-2">
+                                                        {mp.designation}
+                                                    </td>
 
+                                                    <td className="px-4 py-2">
+                                                        <input
+                                                            value={mp.recruitmentProcess || ""}
+                                                            readOnly
+                                                            className="w-full border rounded px-2 py-1 bg-gray-100"
+                                                        />
+                                                    </td>
+
+                                                    <td className="px-4 py-2">
+                                                        <input
+                                                            value={mp.responsible || ""}
+                                                            readOnly
+                                                            className="w-full border rounded px-2 py-1 bg-gray-100"
+                                                        />
+                                                    </td>
+
+                                                    <td className="px-4 py-2">
+                                                        <input
+                                                            value={mp.cutoffDate || ""}
+                                                            readOnly
+                                                            className="w-full border rounded px-2 py-1 bg-gray-100"
+                                                        />
+                                                    </td>
+
+                                                    <td className="px-4 py-2">
+                                                        <input
+                                                            value={mp.remarks || ""}
+                                                            readOnly
+                                                            className="w-full border rounded px-2 py-1 bg-gray-100"
+                                                        />
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
+
+                        {/* BUTTONS */}
+                        <div className="flex flex-col sm:flex-row justify-end gap-3 mt-6 border-t pt-4">
+                            <Button onClick={() => setSelected(null)}>
+                                Close
+                            </Button>
+
+                            {editMode && (
+                                <Button onClick={handleSubmit}>
+                                    Save Changes
+                                </Button>
+                            )}
+                        </div>
                     </div>
-                )
-            }
+                </div>
+            )}
             {/* ✅ Chat Drawer (correct place) */}
             {chatOpen && chatSubmissionId && currentUser && (
                 <ChatDrawer
@@ -662,535 +653,4 @@ export default function HR2Table() {
         </div >
     )
 
-}
-function HR2Finance() {
-    const [data, setData] = useState<any[]>([])
-    const [selected, setSelected] = useState<any>(null)
-    const [editMode, setEditMode] = useState(false)
-
-    const [search, setSearch] = useState("")
-    const [status, setStatus] = useState("all")
-
-    const [fromDate, setFromDate] = useState("")
-    const [toDate, setToDate] = useState("")
-
-    const [currentPage, setCurrentPage] = useState(1)
-    const rowsPerPage = 10
-
-    useEffect(() => {
-        fetchData()
-    }, [])
-
-    async function fetchData() {
-        const res = await fetch("/api/hr/finance-table?role=level2", {
-            cache: "no-store",
-        })
-        const json = await res.json()
-        setData(json.data || [])
-    }
-
-    async function handleUpdate() {
-        if (!selected) return
-
-        await fetch("/api/hr/finance", {
-
-            cache: "no-store",
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                id: selected.id,
-                salaryDate: selected.salaryDate,
-                salaryAmount: selected.salaryAmount,
-                salaryMonth: selected.salaryMonth,
-                role: "level2",
-            }),
-        })
-
-        alert("Updated successfully")
-        setSelected(null)
-        fetchData()
-    }
-
-    /* ---------------- FILTER ---------------- */
-
-    const filteredData = data.filter((item) => {
-        const matchesSearch =
-            item.siteName?.toLowerCase().includes(search.toLowerCase())
-
-        const itemDate = item.salaryDate ? new Date(item.salaryDate) : null
-
-        const matchesFrom =
-            !fromDate || (itemDate && itemDate >= new Date(fromDate))
-
-        const matchesTo =
-            !toDate || (itemDate && itemDate <= new Date(toDate))
-
-        const matchesStatus =
-            status === "all" || item.paymentStatus === status
-
-        return matchesSearch && matchesFrom && matchesTo && matchesStatus
-    })
-
-    /* ---------------- SUMMARY ---------------- */
-
-    const totalBilling = filteredData.reduce(
-        (sum, i) => sum + (i.monthlyBilling || 0),
-        0
-    )
-
-    const totalRecords = filteredData.length
-
-    const pendingCount = filteredData.filter(
-        (i) => i.paymentStatus === "PENDING"
-    ).length
-
-    const thisMonthRenewal = filteredData.filter((i) => {
-        if (!i.nextRenewalDate) return false
-
-        const d = new Date(i.nextRenewalDate)
-        const now = new Date()
-
-        return (
-            d.getMonth() === now.getMonth() &&
-            d.getFullYear() === now.getFullYear()
-        )
-    }).length
-
-    const totalInvoice = filteredData.reduce(
-        (sum, i) => sum + (i.invoiceAmount || 0),
-        0
-    )
-
-    const received = filteredData
-        .filter((i) => i.paymentStatus === "RECEIVED")
-        .reduce((sum, i) => sum + (i.invoiceAmount || 0), 0)
-
-    const pending = filteredData
-        .filter((i) => i.paymentStatus === "PENDING")
-        .reduce((sum, i) => sum + (i.invoiceAmount || 0), 0)
-
-    const totalPages = Math.max(1, Math.ceil(filteredData.length / rowsPerPage))
-
-    const paginatedData = filteredData.slice(
-        (currentPage - 1) * rowsPerPage,
-        currentPage * rowsPerPage
-    )
-
-    return (
-        <div className="bg-white rounded-xl shadow p-6 space-y-6">
-
-            {/* HEADER */}
-            <div>
-                <h3 className="text-lg font-semibold">Finance Records</h3>
-                <p className="text-sm text-gray-500">Manage finance details</p>
-            </div>
-
-            {/* FILTER ROW */}
-            <div className="flex gap-3 flex-wrap items-center">
-
-                <input
-                    placeholder="Search site..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="border px-3 py-2 rounded-lg w-60"
-                />
-
-                <span className="text-sm text-gray-500 font-medium">Filter:</span>
-
-                {/* FROM DATE */}
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <button className="w-[160px] border px-3 py-2 rounded-lg bg-white text-left hover:bg-gray-50">
-                            {fromDate
-                                ? format(new Date(fromDate), "dd-MM-yyyy")
-                                : "From Date"}
-                        </button>
-                    </PopoverTrigger>
-
-                    <PopoverContent
-                        align="start"
-                        side="bottom"
-                        className="w-auto p-0 z-[9999] bg-white shadow-lg border"
-                    >
-                        <Calendar
-                            mode="single"
-                            selected={fromDate ? new Date(fromDate) : undefined}
-                            onSelect={(date) => {
-                                if (!date) return
-                                setFromDate(format(date, "yyyy-MM-dd"))
-                                setCurrentPage(1)
-                            }}
-                        />
-                    </PopoverContent>
-                </Popover>
-
-                <span className="text-gray-400 text-sm">to</span>
-
-                {/* TO DATE */}
-                <Popover>
-                    <PopoverTrigger asChild>
-                        <button className="w-[160px] border px-3 py-2 rounded-lg bg-white text-left hover:bg-gray-50">
-                            {toDate
-                                ? format(new Date(toDate), "dd-MM-yyyy")
-                                : "To Date"}
-                        </button>
-                    </PopoverTrigger>
-
-                    <PopoverContent
-                        align="start"
-                        side="bottom"
-                        className="w-auto p-0 z-[9999] bg-white shadow-lg border"
-                    >
-                        <Calendar
-                            mode="single"
-                            selected={toDate ? new Date(toDate) : undefined}
-                            onSelect={(date) => {
-                                if (!date) return
-                                setToDate(format(date, "yyyy-MM-dd"))
-                                setCurrentPage(1)
-                            }}
-                        />
-                    </PopoverContent>
-                </Popover>
-
-                {/* STATUS */}
-                <select
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                    className="border px-3 py-2 rounded-lg"
-                >
-                    <option value="all">All Status</option>
-                    <option value="RECEIVED">Received</option>
-                    <option value="PENDING">Pending</option>
-                </select>
-
-                {(search || fromDate || toDate || status !== "all") && (
-                    <button
-                        onClick={() => {
-                            setSearch("")
-                            setFromDate("")
-                            setToDate("")
-                            setStatus("all")
-                            setCurrentPage(1)
-                        }}
-                        className="px-3 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-sm"
-                    >
-                        Clear
-                    </button>
-                )}
-            </div>
-
-            {/* SUMMARY CARDS */}
-            <div className="grid grid-cols-4 gap-4">
-
-                <div className="bg-blue-900 text-white p-4 rounded-xl">
-                    <p className="text-sm">Total Billing Amount</p>
-                    <h2 className="text-xl font-semibold">₹{totalBilling}</h2>
-                </div>
-
-                <div className="bg-purple-800 text-white p-4 rounded-xl">
-                    <p className="text-sm">Total Invoice Raised</p>
-                    <h2 className="text-xl font-semibold">₹{totalInvoice}</h2>
-                </div>
-
-                <div className="bg-green-600 text-white p-4 rounded-xl">
-                    <p className="text-sm">Payment Received</p>
-                    <h2 className="text-xl font-semibold">₹{received}</h2>
-                </div>
-
-                <div className="bg-red-500 text-white p-4 rounded-xl">
-                    <p className="text-sm">Pending Payment</p>
-                    <h2 className="text-xl font-semibold">₹{pending}</h2>
-                </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4">
-
-                {/* Total Records */}
-                <div className="bg-white border rounded-xl p-4 shadow-sm">
-                    <p className="text-sm text-gray-500">Total Records</p>
-                    <h2 className="text-xl font-semibold">{totalRecords}</h2>
-                </div>
-
-                {/* Pending Status Count */}
-                <div className="bg-white border rounded-xl p-4 shadow-sm">
-                    <p className="text-sm text-gray-500">Pending Status Count</p>
-                    <h2 className="text-xl font-semibold text-orange-600">
-                        {pendingCount}
-                    </h2>
-                </div>
-
-                {/* This Month Renewal */}
-                <div className="bg-white border rounded-xl p-4 shadow-sm">
-                    <p className="text-sm text-gray-500">This Month Renewal</p>
-                    <h2 className="text-xl font-semibold text-blue-600">
-                        {thisMonthRenewal}
-                    </h2>
-                </div>
-
-            </div>
-
-            {/* TABLE */}
-            <div className="border rounded-xl overflow-hidden">
-
-                <table className="w-full text-sm">
-                    <thead className="bg-gray-100 text-gray-600">
-                        <tr>
-                            <th className="px-4 py-2 text-left">Site</th>
-                            <th className="text-center">Incharge</th>
-                            <th className="text-center">Start Date</th>
-                            <th className="text-center">Last Salary Date</th>
-                            <th className="text-center">Amount</th>
-                            <th className="text-center">Month</th>
-                            <th className="text-center">Action</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {paginatedData.map((item) => (
-                            <tr key={item.id} className="border-t hover:bg-gray-50">
-
-                                <td className="px-4 py-2 font-medium">
-                                    {item.siteName}
-                                </td>
-
-                                <td className="text-center">
-                                    {item.incharge || "-"}
-                                </td>
-
-                                <td className="text-center">
-                                    {item.startDate || "-"}
-                                </td>
-
-                                <td className="text-center">
-                                    {item.salaryDate || "-"}
-                                </td>
-
-                                <td className="text-center">
-                                    ₹{item.salaryAmount || 0}
-                                </td>
-
-                                <td className="text-center">
-                                    {item.salaryMonth || "-"}
-                                </td>
-
-                                <td className="text-center flex justify-center gap-2 py-2">
-
-                                    <Button
-                                        size="sm"
-                                        className="bg-gray-200 text-black hover:bg-gray-300"
-                                        onClick={() => {
-                                            setSelected(item)
-                                            setEditMode(false)
-                                        }}
-                                    >
-                                        View
-                                    </Button>
-
-                                    <Button
-                                        size="sm"
-                                        className="bg-blue-600 text-white"
-                                        onClick={() => {
-                                            setSelected(item)
-                                            setEditMode(true)
-                                        }}
-                                    >
-                                        Edit
-                                    </Button>
-
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            {/* PAGINATION */}
-            <div className="flex justify-between items-center">
-
-                <span className="text-sm text-gray-500">
-                    Page {currentPage} of {totalPages}
-                </span>
-
-                <div className="flex gap-2">
-                    <button
-                        disabled={currentPage === 1}
-                        onClick={() => setCurrentPage((p) => p - 1)}
-                        className="px-3 py-2 border rounded"
-                    >
-                        Previous
-                    </button>
-
-                    <button
-                        disabled={currentPage === totalPages}
-                        onClick={() => setCurrentPage((p) => p + 1)}
-                        className="px-3 py-2 border rounded"
-                    >
-                        Next
-                    </button>
-                </div>
-
-            </div>
-            {selected && (
-                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-
-                    <div className="bg-white rounded-2xl shadow-xl w-[900px] p-6">
-
-                        <h2 className="text-xl font-semibold mb-4">
-                            Finance Details
-                        </h2>
-
-                        <div className="grid grid-cols-3 gap-6">
-
-                            {/* HR1 */}
-                            <div>
-                                <h3 className="font-semibold mb-2">HR1 Details</h3>
-
-                                <p className="text-sm text-gray-500">Site Name</p>
-                                <p>{selected.siteName || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">Incharge</p>
-                                <p>{selected.incharge || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">Start Date</p>
-                                <p>{selected.startDate || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">Last Renewal</p>
-                                <p>{selected.lastRenewalDate || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">Next Renewal</p>
-                                <p>{selected.nextRenewalDate || "-"}</p>
-                            </div>
-
-                            {/* A1 */}
-                            <div>
-                                <h3 className="font-semibold mb-2">A1 (Finance) Details</h3>
-
-                                <p className="text-sm text-gray-500">
-                                    Monthly Billing (Contract / Yearly Avg)
-                                </p>
-                                <p>{selected.monthlyBilling || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">
-                                    Last Invoice Raised - Date
-                                </p>
-                                <p>{selected.invoiceDate || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">
-                                    Invoice Amount
-                                </p>
-                                <p>{selected.invoiceAmount || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">
-                                    Invoice For Month
-                                </p>
-                                <p>{selected.invoiceMonth || "-"}</p>
-
-                                <p className="text-sm text-gray-500 mt-2">
-                                    Payment Status
-                                </p>
-                                <p>{selected.paymentStatus || "-"}</p>
-                            </div>
-
-
-                            {/* HR2 */}
-                            <div>
-                                <h3 className="font-semibold mb-2">HR2 Details</h3>
-
-                                <div className="space-y-4">
-                                    <div>
-                                        <p className="text-sm text-gray-500">
-                                            Last Salary Disbursement - Date
-                                        </p>
-
-                                        {editMode ? (
-                                            <input
-                                                type="date"
-                                                value={selected.salaryDate || ""}
-                                                onChange={(e) =>
-                                                    setSelected({
-                                                        ...selected,
-                                                        salaryDate: e.target.value,
-                                                    })
-                                                }
-                                                className="w-full border px-3 py-2 rounded mt-1"
-                                            />
-                                        ) : (
-                                            <p className="font-medium mt-1">
-                                                {selected.salaryDate || "-"}
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <p className="text-sm text-gray-500">
-                                            Last Salary Disbursement - INR Amount
-                                        </p>
-
-                                        {editMode ? (
-                                            <input
-                                                type="number"
-                                                value={selected.salaryAmount || ""}
-                                                onChange={(e) =>
-                                                    setSelected({
-                                                        ...selected,
-                                                        salaryAmount: Number(e.target.value),
-                                                    })
-                                                }
-                                                className="w-full border px-3 py-2 rounded mt-1"
-                                            />
-                                        ) : (
-                                            <p className="font-medium mt-1">
-                                                {selected.salaryAmount || "-"}
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <p className="text-sm text-gray-500">
-                                            Last Salary Disbursement - For Month of
-                                        </p>
-
-                                        {editMode ? (
-                                            <input
-                                                value={selected.salaryMonth || ""}
-                                                onChange={(e) =>
-                                                    setSelected({
-                                                        ...selected,
-                                                        salaryMonth: e.target.value,
-                                                    })
-                                                }
-                                                className="w-full border px-3 py-2 rounded mt-1"
-                                            />
-                                        ) : (
-                                            <p className="font-medium mt-1">
-                                                {selected.salaryMonth || "-"}
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="flex justify-end gap-2 mt-6">
-                            <Button onClick={() => setSelected(null)}>
-                                Close
-                            </Button>
-
-                            {editMode && (
-                                <Button onClick={handleUpdate}>
-                                    Save
-                                </Button>
-                            )}
-                        </div>
-                    </div>
-                </div>
-
-            )}
-
-        </div>
-
-    )
 }

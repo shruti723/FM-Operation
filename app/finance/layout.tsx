@@ -10,6 +10,7 @@ import {
     CreditCard,
     Menu,
     X,
+    WalletCards,
 } from "lucide-react"
 
 export default function FinanceLayout({
@@ -39,6 +40,11 @@ export default function FinanceLayout({
             icon: CreditCard,
             label: "Payment",
             path: "/finance/payment",
+        },
+        {
+            icon: WalletCards,
+            label: "FM Outstanding",
+            path: "/finance/fm-outstanding",
         },
     ]
 
