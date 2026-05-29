@@ -716,6 +716,27 @@ export async function GET(req: Request) {
                 const latestSubmission = site?.manpowerSubmissions
                     ?.filter((sub: any) => sub.id === item.submissionId)?.[0]
 
+                const recruitmentItems = (latestSubmission?.items || [])
+                    .filter((subItem: any) => {
+                        const needed = toNumber(subItem.needed)
+                        const process = String(subItem.recruitmentProcess || "").toLowerCase()
+
+                        return (
+                            needed > 0 &&
+                            process !== "joined" &&
+                            process !== "not needed"
+                        )
+                    })
+                    .map((subItem: any) => ({
+                        designation: subItem.designation || "Unknown",
+                        needed: toNumber(subItem.needed),
+                        process: subItem.recruitmentProcess || "-",
+                        responsible: subItem.responsible || "-",
+                        priority: subItem.priority || "-",
+                        cutoffDate: subItem.cutoffDate,
+                        remarks: subItem.remarks || "-",
+                    }))
+
                 const processCountMap: Record<string, number> = {}
 
                     ; (latestSubmission?.items || []).forEach((subItem: any) => {
@@ -735,6 +756,7 @@ export async function GET(req: Request) {
                     processLabel: item.processLabel,
                     processSummary,
                     riskLevel: item.riskLevel,
+                    recruitmentItems,
                 }
             })
 
